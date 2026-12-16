@@ -15,6 +15,14 @@ website/
   assets/       screenshots (WebP), og-image.jpg (link preview), logo.svg, favicon.png
 ```
 
+## Live site
+
+- Site: https://killbyt3.github.io/inkly/ (GitHub Pages, updates automatically about a minute after each push to `main`)
+- Repository: https://github.com/KillByt3/inkly
+- Download: https://github.com/KillByt3/inkly/releases/latest/download/Inkly.exe
+
+**New app version:** create a new release (e.g. `v1.1`) and attach the new EXE with the same file name, `Inkly.exe`. The Download button always points at the latest release, so the site needs no change. Update `VERSION` and `FILE_SIZE_MB` in `config.js` if they changed.
+
 ## 1. Set the links
 
 Open `config.js` and edit the block at the top:
@@ -59,9 +67,7 @@ Don't put the EXE inside the website folder: GitHub Pages and Git reject files o
 - [ ] `DOWNLOAD_URL` set, and clicking **Download** on the live site starts downloading `Inkly.exe`.
 - [ ] `STRIPE_DONATE_URL` set, and **Support Inkly** opens your Stripe page. Make one test payment in Stripe test mode first if you like.
 - [ ] `VERSION` and `FILE_SIZE_MB` match the EXE you uploaded.
-- [ ] Link previews: social sites need full addresses. In `index.html`, change
-      `content="assets/og-image.jpg"` to `content="https://YOUR-SITE/assets/og-image.jpg"` and add
-      `<meta property="og:url" content="https://YOUR-SITE/">` next to it. Check with https://www.opengraph.xyz.
+- [ ] Link previews and search use the full site address in `index.html` (canonical, `og:url`, `og:image`), `robots.txt` and `sitemap.xml`. If the address changes (for example to Vercel or your own domain), replace it in those three files.
 - [ ] Open the site on a phone, switch to Arabic and to the light theme once.
 
 ## Preview locally
