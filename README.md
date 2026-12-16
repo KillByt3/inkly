@@ -1,0 +1,85 @@
+# Inkly website
+
+A static one-page site (HTML + CSS + JS, no build step) with dark/light themes and an English/Arabic switch (Arabic sets `dir="rtl"`).
+
+```
+website/
+  index.html    page content (English text lives here)
+  style.css     styles
+  script.js     theme, language (Arabic text lives here), gallery, links
+  demo.js       the interactive "See it in action" editor demo
+  config.js     ← the ONLY file you edit for links
+  favicon.ico
+  404.html      "page not found" page (Netlify and GitHub Pages use it automatically)
+  robots.txt, site.webmanifest, .nojekyll   small files hosts and browsers look for
+  assets/       screenshots (WebP), og-image.jpg (link preview), logo.svg, favicon.png
+```
+
+## 1. Set the links
+
+Open `config.js` and edit the block at the top:
+
+| Setting | What to put there |
+|---|---|
+| `DOWNLOAD_URL` | Direct link to the EXE. Until it starts with `https://`, Download buttons show a small "Soon" badge and point to the install steps. |
+| `STRIPE_DONATE_URL` | Your Stripe **Payment Link** (`https://buy.stripe.com/...`). Until it is set, Donate buttons show a "Soon" badge. |
+| `CONTACT_EMAIL` | Optional. A "Contact" link appears in the footer once this is a real address. |
+| `VERSION`, `FILE_SIZE_MB` | Shown under the Download button. |
+
+**Getting a Stripe Payment Link:** Stripe Dashboard → Payment Links → New → add a product such as "Support Inkly" → under pricing choose **Customers choose what to pay** → Create link → copy the URL. Only the link goes in `config.js`. Never put Stripe API keys (secret or publishable) in this site.
+
+## 2. Host the EXE (about 167 MB) for free
+
+**Recommended: GitHub Releases.** Free, fast, allows files up to 2 GB, and gives you a stable link.
+
+1. Create a public GitHub repository, e.g. `inkly`.
+2. Releases → *Draft a new release* → tag `v1.0` → drag in the EXE (the file is `Inkly.exe`, no spaces, so the link stays simple) → Publish.
+3. Set `DOWNLOAD_URL` to
+   `https://github.com/<your-username>/inkly/releases/latest/download/Inkly.exe`
+   The `latest` link always points at your newest release, so you won't have to change the site for later versions as long as the file name stays the same.
+
+Don't put the EXE inside the website folder: GitHub Pages and Git reject files over 100 MB, and the Netlify/Vercel free plans aren't meant for large downloads.
+
+## 3. Put the site online for free
+
+**Option A: Netlify Drop (easiest, free account)**
+1. Go to https://app.netlify.com/drop
+2. Drag the whole `website` folder onto the page. You get a URL like `https://something.netlify.app` right away. You can rename it in Site settings.
+3. To update later: Deploys tab → drag the folder again.
+
+**Option B: GitHub Pages**
+1. Put the contents of `website/` in a repository (it can be the same `inkly` repo, e.g. in a `docs/` folder, or the repo root).
+2. Repository → Settings → Pages → *Deploy from a branch* → choose the branch and folder (`/root` or `/docs`) → Save.
+3. The site appears at `https://<your-username>.github.io/inkly/` after a minute.
+
+**Option C: Vercel.** Import the repo, set the root directory to `website`, framework preset "Other", no build command.
+
+## 4. After it is online (launch checklist)
+
+- [ ] `DOWNLOAD_URL` set, and clicking **Download** on the live site starts downloading `Inkly.exe`.
+- [ ] `STRIPE_DONATE_URL` set, and **Support Inkly** opens your Stripe page. Make one test payment in Stripe test mode first if you like.
+- [ ] `VERSION` and `FILE_SIZE_MB` match the EXE you uploaded.
+- [ ] Link previews: social sites need full addresses. In `index.html`, change
+      `content="assets/og-image.jpg"` to `content="https://YOUR-SITE/assets/og-image.jpg"` and add
+      `<meta property="og:url" content="https://YOUR-SITE/">` next to it. Check with https://www.opengraph.xyz.
+- [ ] Open the site on a phone, switch to Arabic and to the light theme once.
+
+## Preview locally
+
+Open `index.html` directly in a browser, or serve the folder:
+
+```
+python -m http.server 8000 --directory website
+```
+
+then visit http://localhost:8000.
+
+## Editing text
+
+- English: edit the text in `index.html`.
+- Arabic: edit the `AR` object at the top of `script.js` (same keys as the `data-i18n` attributes in the HTML).
+- Screenshot captions: `EXTRA.en.caps` and `EXTRA.ar.caps` in `script.js`.
+
+## Fonts
+
+The site loads Geist (English) and IBM Plex Sans Arabic (Arabic) from Google Fonts, linked in the head of `index.html`. If you prefer no outside requests at all, remove those three `<link>` lines: the site falls back to Segoe UI and still looks fine.

@@ -1,0 +1,12 @@
+{
+  "name": "Inkly: free PDF editor for Windows",
+  "short_name": "Inkly",
+  "icons": [
+    { "src": "assets/favicon.png", "sizes": "256x256", "type": "image/png" },
+    { "src": "assets/logo.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "theme_color": "#09090b",
+  "background_color": "#09090b",
+  "display": "browser",
+  "start_url": "./"
+}

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inkly | Free PDF editor for Windows, Arabic &amp; English</title>
+  <meta name="description" content="Inkly is a free PDF editor for Windows. Edit text with a click, type Arabic right-to-left, sign, OCR scanned pages and export to 12 formats. Works offline.">
+  <meta name="theme-color" content="#09090b">
+  <meta property="og:title" content="Inkly: the free PDF editor for Windows. Arabic &amp; English.">
+  <meta property="og:description" content="Edit, sign, OCR and convert PDFs. Arabic and English. Works offline. Free.">
+  <meta property="og:image" content="assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Inkly">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Apply saved theme/language before paint to avoid a flash.
+    (function () {
+      try {
+        var t = localStorage.getItem("ps-theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+        else if (window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches) document.documentElement.setAttribute("data-theme", "light");
+        if (localStorage.getItem("ps-lang") === "ar") { document.documentElement.lang = "ar"; document.documentElement.dir = "rtl"; }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Inkly">
+        <img src="assets/logo.svg" width="28" height="28" alt=""><span>Inkly</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#screenshots" data-i18n="nav.screens">Live demo</a>
+        <a href="#install" data-i18n="nav.install">Install</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#donate" data-i18n="nav.donate">Donate</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="langToggle" type="button" aria-label="Switch language">
+          <span class="lang-label">العربية</span>
+        </button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle light / dark theme">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm js-download nav-dl" href="#install" data-i18n="nav.download">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="kicker"><span class="dot"></span><span data-i18n="hero.pill">Free · No account · No watermark</span></p>
+          <h1 data-i18n="hero.title">The free PDF editor<br>for Windows</h1>
+          <p class="lead" data-i18n="hero.lead">With Inkly, click any text to edit it, type Arabic right-to-left, sign, fix scanned pages with OCR and export to 12 formats. Everything runs on your PC.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg js-download" href="#install">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+              <span class="js-download-label" data-i18n="hero.download">Download for Windows</span>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#screenshots"><span data-i18n="hero.secondary">Try the live demo</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <p class="hero-meta"><span data-i18n="hero.meta">Windows 10 &amp; 11 · 64-bit · one EXE, no installer</span> · <span class="js-size"></span></p>
+        </div>
+      </div>
+      <div class="wrap">
+        <figure class="hero-shot">
+          <img src="assets/edit-text.webp" width="1600" height="1000" alt="Inkly editing a line of an annual report, with the Edit text popover open" data-i18n-alt="alt.hero">
+        </figure>
+      </div>
+    </section>
+
+    <!-- FORMATS STRIP -->
+    <section class="strip" aria-labelledby="stripLabel">
+      <div class="wrap">
+        <p id="stripLabel" data-i18n="strip.label">Opens and exports the files you already use</p>
+        <ul class="strip-list" dir="ltr"><li>PDF</li><li>DOCX</li><li>XLSX</li><li>PPTX</li><li>EPUB</li><li>HTML</li><li>MD</li><li>TXT</li><li>PNG</li><li>JPG</li><li>TIFF</li><li>SVG</li></ul>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="head">
+          <p class="label" data-i18n="feat.eyebrow">Features</p>
+          <h2 data-i18n="feat.title">Everything you need to fix a PDF</h2>
+          <p class="sub" data-i18n="feat.sub">No subscriptions, no uploads, no ads. Just open a file and edit.</p>
+        </div>
+
+        <div class="bento">
+          <article class="tile t-wide">
+            <div class="tile-copy">
+              <h3 data-i18n="f1.t">Edit text with a click</h3>
+              <p data-i18n="f1.d">Click a word, line or paragraph and change it. Pick font, size, bold and color in a small popover.</p>
+            </div>
+            <div class="tile-media crop-edit"><img src="assets/edit-text.webp" width="1600" height="1000" loading="lazy" alt=""></div>
+          </article>
+
+          <article class="tile t-ar">
+            <div class="ar-visual" aria-hidden="true">
+              <span class="ar-big" dir="rtl" lang="ar">فاتورة<i class="caret"></i></span>
+              <span class="ar-mix" dir="rtl" lang="ar">الإجمالي: <bdi dir="ltr">1,250 USD</bdi></span>
+            </div>
+            <div class="tile-copy">
+              <h3 data-i18n="f3.t">Real Arabic, right-to-left</h3>
+              <p data-i18n="f3.d">Type Arabic the way it should look: connected letters, correct direction, mixed with English on the same page.</p>
+            </div>
+          </article>
+
+          <article class="tile">
+            <div class="tile-media crop-ocr"><img src="assets/ocr.webp" width="1600" height="1000" loading="lazy" alt=""></div>
+            <div class="tile-copy">
+              <h3 data-i18n="f4.t">OCR for scanned pages</h3>
+              <p data-i18n="f4.d">Turn scans into real text with the OCR built into Windows, in Arabic and English. Make it editable or just searchable.</p>
+            </div>
+          </article>
+
+          <article class="tile">
+            <div class="tile-media crop-sig"><img src="assets/signature-dialog.webp" width="612" height="451" loading="lazy" alt=""></div>
+            <div class="tile-copy">
+              <h3 data-i18n="f5.t">Saved signatures</h3>
+              <p data-i18n="f5.d">Draw, type or import your signature once. It is saved on your PC and ready for every document.</p>
+            </div>
+          </article>
+
+          <article class="tile">
+            <div class="fmt-grid" dir="ltr" aria-label="Export formats">
+              <span>PDF</span><span>DOCX</span><span>XLSX</span><span>PPTX</span><span>PNG</span><span>JPG</span><span>TIFF</span><span>SVG</span><span>HTML</span><span>MD</span><span>TXT</span><span>EPUB</span>
+            </div>
+            <div class="tile-copy">
+              <h3 data-i18n="f7.t">Export to 12 formats</h3>
+              <p data-i18n="f7.d">PDF, DOCX, XLSX, PPTX, PNG, JPG, TIFF, SVG, HTML, MD, TXT and EPUB. Your edits go into every export.</p>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="more-title" data-i18n="more.title">And everything else you'd expect</h3>
+        <div class="more">
+          <div class="mi">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>
+            <h4 data-i18n="f2.t">Drag to move</h4>
+            <p data-i18n="f2.d">Drag text and images anywhere on the page. Shapes, drawings, highlights and signatures can be moved, resized, recolored or deleted.</p>
+          </div>
+          <div class="mi">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 15l2 2 4-4"/></svg>
+            <h4 data-i18n="f6.t">Opens almost anything</h4>
+            <p data-i18n="f6.d">PDF, Word, Excel and CSV, PowerPoint, images, EPUB, TXT, Markdown, HTML and XPS.</p>
+          </div>
+          <div class="mi">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20H8l-4-4 10-10 6 6-6 6M6 14l4 4"/></svg>
+            <h4 data-i18n="f8.t">White-out, erase, find &amp; replace</h4>
+            <p data-i18n="f8.d">Cover or erase anything, and replace a word across the whole document in one go. Full undo and redo.</p>
+          </div>
+          <div class="mi">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="9" rx="1.5"/><rect x="3" y="15" width="18" height="6" rx="1.5"/></svg>
+            <h4 data-i18n="f9.t">Page tools</h4>
+            <p data-i18n="f9.d">Rotate, duplicate, extract, merge files and reorder pages from the sidebar.</p>
+          </div>
+          <div class="mi">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg>
+            <h4 data-i18n="f10.t">Dark and light themes</h4>
+            <p data-i18n="f10.d">A clean modern interface with a custom title bar. Switch between dark and light with one click.</p>
+          </div>
+          <div class="mi soon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <h4><span data-i18n="soon.t">Next update</span> <span class="tag" data-i18n="soon.tag">Coming soon</span></h4>
+            <p data-i18n="soon.d">Password protection, file compression and an underline tool.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEE IT IN ACTION: live demo + screenshot gallery -->
+    <section class="section alt" id="screenshots">
+      <div class="wrap">
+        <div class="head">
+          <p class="label" data-i18n="shots.eyebrow">Live demo</p>
+          <h2 data-i18n="shots.title">See it in action</h2>
+          <p class="sub" data-i18n="shots.sub">Try it right here. Click text to edit it, drag things around, sign, highlight and run OCR. It all runs in your browser.</p>
+        </div>
+
+        <div class="demo" id="demo" dir="ltr">
+          <div class="demo-bar">
+            <span class="demo-logo"><img src="assets/logo.svg" width="22" height="22" alt=""><b>Inkly</b></span>
+            <span class="demo-file"><span class="demo-fname">report.pdf</span><span class="demo-status" id="demoStatus"></span></span>
+            <span class="demo-spacer"></span>
+            <button type="button" class="demo-ib" data-act="undo" data-tip="undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+            <button type="button" class="demo-ib" data-act="redo" data-tip="redo"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+            <button type="button" class="demo-ib" data-act="reset" data-tip="reset"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button>
+            <button type="button" class="demo-export" data-act="export"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg><span data-i18n="d.export">Export</span></button>
+          </div>
+
+          <div class="demo-body">
+            <div class="demo-tools" role="toolbar" aria-label="Tools">
+              <button type="button" class="demo-tool active" data-tool="select" data-tip="select"><svg viewBox="0 0 24 24"><path d="M5 3l6 16 2.2-6.8L20 10z"/></svg></button>
+              <button type="button" class="demo-tool" data-tool="text" data-tip="text"><svg viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></button>
+              <button type="button" class="demo-tool" data-tool="highlight" data-tip="highlight"><svg viewBox="0 0 24 24"><path d="M9 11l-6 6v3h9l3-3M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg></button>
+              <button type="button" class="demo-tool" data-tool="rect" data-tip="rect"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/></svg></button>
+              <button type="button" class="demo-tool" data-tool="sign" data-tip="sign"><svg viewBox="0 0 24 24"><path d="M3 17c3 0 4-8 7-8s1 8 4 8 3-4 5-4M3 21h18"/></svg></button>
+              <span class="demo-sep"></span>
+              <button type="button" class="demo-tool" data-act="ocr" data-tip="ocr"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8h10M7 12h10M7 16h6"/></svg></button>
+            </div>
+
+            <div class="demo-canvas" id="demoCanvas">
+              <div class="demo-page" id="demoPage" tabindex="0" data-tool="select" aria-label="Demo PDF page">
+                <div class="obj txt bold" data-kind="text" data-size="24" style="left:9%;top:6%;color:#3b2fd9">Quarterly Report</div>
+                <div class="obj txt" data-kind="text" data-size="12" style="left:9%;top:14%;width:82%">This document was prepared for the finance team. Total revenue: 100 USD.</div>
+                <div class="obj txt" data-kind="text" data-size="12" style="left:9%;top:20%;width:82%">Second paragraph with more details about the project timeline and goals.</div>
+                <div class="obj txt" data-kind="text" data-size="13" dir="rtl" style="left:9%;top:26%;width:82%;text-align:right">هذا نص عربي للتجربة، انقر عليه لتعديله.</div>
+                <div class="obj img" data-kind="image" style="left:9%;top:34%;width:40%;height:22%">
+                  <svg viewBox="0 0 200 110" preserveAspectRatio="none" aria-hidden="true"><rect width="200" height="110" fill="#f3f2ff"/><rect x="20" y="62" width="24" height="36" rx="3" fill="#a59bff"/><rect x="58" y="44" width="24" height="54" rx="3" fill="#8b7fff"/><rect x="96" y="30" width="24" height="68" rx="3" fill="#7C6CFF"/><rect x="134" y="16" width="24" height="82" rx="3" fill="#4F8CFF"/><path d="M14 98h176" stroke="#c9c5f2" stroke-width="2"/></svg>
+                </div>
+                <div class="obj scan" data-kind="scan" style="left:54%;top:34%;width:37%;height:22%">
+                  <div class="scan-paper">
+                    <span>Invoice 2026</span>
+                    <span>Total due: 1,250 USD</span>
+                    <span dir="rtl">شكرًا لتعاملكم معنا</span>
+                  </div>
+                </div>
+                <div class="obj txt" data-kind="text" data-size="11" style="left:9%;top:62%;width:82%;color:#555">Notes: approved by the board. Next review in March.</div>
+                <div class="obj txt" data-kind="text" data-size="11" style="left:9%;top:84%;color:#555">Signature: ____________________</div>
+              </div>
+
+              <div class="demo-pop" id="demoPop" hidden>
+                <div class="dp-head"><b data-i18n="d.editText">Edit text</b><span data-i18n="d.popHint">Enter to apply · Esc to cancel</span></div>
+                <textarea id="dpText" rows="2" dir="auto" spellcheck="false"></textarea>
+                <div class="dp-row">
+                  <select id="dpFont" aria-label="Font">
+                    <option value="" data-i18n="d.fontOrig">Original font</option>
+                    <option value="serif">Serif</option>
+                    <option value="mono">Mono</option>
+                  </select>
+                  <select id="dpSize" aria-label="Size">
+                    <option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option><option>32</option>
+                  </select>
+                  <button type="button" id="dpBold" class="dp-bold" aria-pressed="false">B</button>
+                  <span class="dp-colors" id="dpColors">
+                    <button type="button" data-c="#111111" style="background:#111111" aria-label="Black"></button>
+                    <button type="button" data-c="#3b2fd9" style="background:#3b2fd9" aria-label="Purple"></button>
+                    <button type="button" data-c="#d92f2f" style="background:#d92f2f" aria-label="Red"></button>
+                    <button type="button" data-c="#0a7d4f" style="background:#0a7d4f" aria-label="Green"></button>
+                  </span>
+                </div>
+                <div class="dp-actions">
+                  <button type="button" class="dp-del" data-act="pop-delete" data-i18n="d.delete">Delete</button>
+                  <span class="demo-spacer"></span>
+                  <button type="button" class="dp-cancel" data-act="pop-cancel" data-i18n="d.cancel">Cancel</button>
+                  <button type="button" class="dp-apply" data-act="pop-apply" data-i18n="d.apply">Apply</button>
+                </div>
+              </div>
+
+              <div class="demo-toast" id="demoToast" role="status" aria-live="polite"></div>
+            </div>
+
+            <aside class="demo-side">
+              <div class="ds-label" data-i18n="d.tool">Tool</div>
+              <h4 id="demoToolName"></h4>
+              <p id="demoHint"></p>
+              <div class="ds-sel" id="demoSel" hidden>
+                <div class="ds-selname"><span data-i18n="d.selected">Selected</span> · <span id="demoSelName"></span></div>
+                <div class="ds-swatches" id="demoSwatches">
+                  <button type="button" data-c="#111827" style="background:#111827" aria-label="Black"></button>
+                  <button type="button" data-c="#7C6CFF" style="background:#7C6CFF" aria-label="Purple"></button>
+                  <button type="button" data-c="#e5484d" style="background:#e5484d" aria-label="Red"></button>
+                  <button type="button" data-c="#12a150" style="background:#12a150" aria-label="Green"></button>
+                  <button type="button" data-c="#f5b400" style="background:#f5b400" aria-label="Yellow"></button>
+                </div>
+                <button type="button" class="ds-del" data-act="delete"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg><span data-i18n="d.delete">Delete</span></button>
+              </div>
+              <div class="ds-label" data-i18n="d.document">Document</div>
+              <button type="button" class="ds-btn" data-act="ocr"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8h10M7 12h10M7 16h6"/></svg><span data-i18n="d.ocrBtn">Recognize text (OCR)</span></button>
+              <button type="button" class="ds-btn" data-act="export"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg><span data-i18n="d.exportBtn">Export to 12 formats</span></button>
+            </aside>
+          </div>
+
+          <div class="demo-modal" id="demoExport" hidden>
+            <div class="dm-card" role="dialog" aria-modal="true" aria-labelledby="dmTitle">
+              <h4 id="dmTitle" data-i18n="d.expTitle">Export document</h4>
+              <p data-i18n="d.expSub">Choose a format. Your edits are included in every export.</p>
+              <div class="dm-grid" id="dmGrid"></div>
+              <div class="dm-actions">
+                <button type="button" class="dp-cancel" data-act="exp-cancel" data-i18n="d.cancel">Cancel</button>
+                <button type="button" class="dp-apply" data-act="exp-go" data-i18n="d.export">Export</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="demo-note" data-i18n="d.note">This is a simplified web demo. The real app works on your own PDF files.</p>
+
+        <h3 class="gallery-title" data-i18n="g.title">Screenshots of the real app</h3>
+        <div class="gallery" id="gallery">
+          <button type="button" class="thumb" data-i="0"><img src="assets/edit-text.webp" width="1600" height="1000" loading="lazy" alt=""><span data-i18n="s0">Edit text</span></button>
+          <button type="button" class="thumb" data-i="1"><img src="assets/highlight.webp" width="1600" height="1000" loading="lazy" alt=""><span data-i18n="s7">Highlight</span></button>
+          <button type="button" class="thumb" data-i="2"><img src="assets/photo.webp" width="1600" height="1000" loading="lazy" alt=""><span data-i18n="s1">Add a photo</span></button>
+          <button type="button" class="thumb" data-i="3"><img src="assets/signature.webp" width="1600" height="1000" loading="lazy" alt=""><span data-i18n="s2">Sign</span></button>
+          <button type="button" class="thumb" data-i="4"><img src="assets/ocr.webp" width="1600" height="1000" loading="lazy" alt=""><span data-i18n="s3">OCR</span></button>
+          <button type="button" class="thumb" data-i="5"><img src="assets/export.webp" width="714" height="644" loading="lazy" alt=""><span data-i18n="s4">Export</span></button>
+          <button type="button" class="thumb" data-i="6"><img src="assets/signature-dialog.webp" width="612" height="451" loading="lazy" alt=""><span data-i18n="s5">Signature dialog</span></button>
+          <button type="button" class="thumb" data-i="7"><img src="assets/ocr-dialog.webp" width="396" height="444" loading="lazy" alt=""><span data-i18n="s6">OCR dialog</span></button>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="lightbox" id="lightbox">
+      <button type="button" class="lb-btn lb-close" data-lb="close" aria-label="Close">&times;</button>
+      <button type="button" class="lb-btn lb-prev" data-lb="prev" aria-label="Previous">&#8249;</button>
+      <figure>
+        <img id="lbImg" src="" alt="">
+        <figcaption id="lbCap"></figcaption>
+      </figure>
+      <button type="button" class="lb-btn lb-next" data-lb="next" aria-label="Next">&#8250;</button>
+    </dialog>
+
+    <!-- PRIVACY / STRENGTHS -->
+    <section class="section" id="why">
+      <div class="wrap why">
+        <div class="why-copy">
+          <p class="label" data-i18n="why.eyebrow">Privacy</p>
+          <h2 data-i18n="why.title">Your files never leave your PC</h2>
+          <p class="sub" data-i18n="why.sub">Inkly works fully offline. Editing, OCR and export all happen on your own computer, in Arabic and English.</p>
+        </div>
+        <ul class="facts">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><h4 data-i18n="p1.t">Works offline</h4><p data-i18n="p1.d">No internet connection needed, ever.</p></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 0 1-.6-10A6 6 0 0 1 18 9a4 4 0 0 1 .5 8M3 3l18 18"/></svg><div><h4 data-i18n="p2.t">No uploads</h4><p data-i18n="p2.d">Nothing is sent to a server or a cloud.</p></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><div><h4 data-i18n="p3.t">No account</h4><p data-i18n="p3.d">Open the app and start. No sign-up, no email.</p></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M8 12h12M4 18h16"/></svg><div><h4 data-i18n="p4.t">Arabic and English</h4><p data-i18n="p4.d">Interface, typing and OCR in both languages.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- INSTALL -->
+    <section class="section alt" id="install">
+      <div class="wrap install">
+        <div>
+          <p class="label" data-i18n="ins.eyebrow">How to install</p>
+          <h2 data-i18n="ins.title">Up and running in a minute</h2>
+          <ol class="steps">
+            <li>
+              <span class="num">1</span>
+              <div><h3 data-i18n="i1.t">Download</h3>
+              <p data-i18n="i1.d">Click Download and save <b>Inkly.exe</b>. It is one file, about 167 MB.</p></div>
+            </li>
+            <li>
+              <span class="num">2</span>
+              <div><h3 data-i18n="i2.t">Open it</h3>
+              <p data-i18n="i2.d">Double-click the file. There is nothing to install. You can keep it on the desktop or a USB stick.</p></div>
+            </li>
+            <li>
+              <span class="num">3</span>
+              <div><h3 data-i18n="i3.t">If Windows warns you</h3>
+              <p data-i18n="i3.d">Windows SmartScreen may say it “protected your PC” because the app is new and not yet widely downloaded. Click <b>More info</b>, then <b>Run anyway</b>.</p></div>
+            </li>
+          </ol>
+          <div class="install-cta">
+            <a class="btn btn-primary btn-lg js-download" href="#install">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+              <span class="js-download-label" data-i18n="hero.download">Download for Windows</span>
+            </a>
+            <p class="soon-note js-download-soon" hidden data-i18n="hero.soon">The download link is coming soon. Check back shortly.</p>
+          </div>
+        </div>
+        <div class="smartscreen" aria-hidden="true">
+          <div class="ss-title">Windows protected your PC</div>
+          <p>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p>
+          <div class="ss-link">More info</div>
+          <p class="ss-meta">App: Inkly.exe<br>Publisher: Unknown publisher</p>
+          <div class="ss-btns"><span class="ss-run">Run anyway</span><span>Don't run</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="wrap faq-wrap">
+        <div class="faq-head">
+          <p class="label" data-i18n="faq.eyebrow">FAQ</p>
+          <h2 data-i18n="faq.title">Questions and answers</h2>
+        </div>
+        <div class="faq">
+          <details><summary data-i18n="q1">Is Inkly really free?</summary><p data-i18n="a1">Yes. It is free for everyone, for personal and work use, with no trial, no watermark and no account. It is funded by optional donations.</p></details>
+          <details><summary data-i18n="q2">Do my files get uploaded anywhere?</summary><p data-i18n="a2">No. Everything happens on your computer, including OCR. The app works without an internet connection.</p></details>
+          <details><summary data-i18n="q3">Why does Windows show a SmartScreen warning?</summary><p data-i18n="a3">New apps from independent developers are flagged until enough people have downloaded them. Click “More info” and then “Run anyway”. The warning goes away over time.</p></details>
+          <details><summary data-i18n="q4">Which versions of Windows are supported?</summary><p data-i18n="a4">Windows 10 and Windows 11, 64-bit.</p></details>
+          <details><summary data-i18n="q5">Can it edit scanned PDFs?</summary><p data-i18n="a5">Yes. Use “Recognize text (OCR)” to turn a scanned page into real text. You can make it editable, or keep the scan and add an invisible searchable layer. Arabic and English are supported.</p></details>
+          <details><summary data-i18n="q6">Does it keep the original fonts?</summary><p data-i18n="a6">Inkly keeps the original font when it can. You can also pick the font, size, bold and color yourself in the edit popover.</p></details>
+          <details><summary data-i18n="q7">Is it on Mac or Linux?</summary><p data-i18n="a7">Not yet. Inkly is Windows only for now.</p></details>
+          <details><summary data-i18n="q8">How do I uninstall it?</summary><p data-i18n="a8">Just delete the EXE file. There is no installer and nothing else to remove.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- DONATE -->
+    <section class="section donate-band" id="donate">
+      <div class="wrap donate">
+        <div>
+          <h2 data-i18n="don.title">Inkly is free</h2>
+          <p class="sub" data-i18n="don.sub">If it helps you, you can support it. Donations pay for development time and keep the app free for everyone, with no ads.</p>
+        </div>
+        <div class="donate-cta">
+          <a class="btn btn-primary btn-lg js-donate" href="#donate">
+            <span class="js-donate-label" data-i18n="don.btn">Support Inkly</span>
+          </a>
+          <p class="soon-note js-donate-soon" hidden data-i18n="don.soon">The donation link is coming soon. Thank you for wanting to help!</p>
+          <p class="fine js-donate-fine" hidden data-i18n="don.fine">Secure payment by Stripe. Choose any amount.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top"><img src="assets/logo.svg" width="28" height="28" alt=""><span>Inkly</span></a>
+        <p class="muted" data-i18n="foot.tag">A free PDF editor for Windows. Arabic and English.</p>
+      </div>
+      <nav class="footer-col" aria-label="Product">
+        <h4 data-i18n="foot.product">Product</h4>
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#screenshots" data-i18n="nav.screens">Live demo</a>
+        <a href="#install" data-i18n="nav.install">Install</a>
+      </nav>
+      <nav class="footer-col" aria-label="Help">
+        <h4 data-i18n="foot.help">Help</h4>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#donate" class="js-donate-plain" data-i18n="nav.donate">Donate</a>
+        <a href="#" class="js-contact" hidden data-i18n="foot.contact">Contact</a>
+      </nav>
+    </div>
+    <div class="wrap footer-bottom muted">
+      <span>© <span id="year"></span> Inkly</span>
+      <span data-i18n="foot.made">Made with care. Your files stay on your PC.</span>
+    </div>
+    <div class="wordmark" aria-hidden="true" dir="ltr">Inkly</div>
+  </footer>
+
+  <script src="demo.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
