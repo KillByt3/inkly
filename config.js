@@ -26,6 +26,6 @@ window.PDFSTUDIO_CONFIG = {
   CONTACT_EMAIL: "you@example.com",
 
   // Shown next to the Download button.
-  VERSION: "1.0",
+  VERSION: "1.1",
   FILE_SIZE_MB: 167
 };
