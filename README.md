@@ -10,13 +10,13 @@ website/
   ink.js        the moving ink on the first screen and in the footer (WebGL2, no libraries)
   papers.js     draws the documents on the pages (report, invoice, the 12 formats)
   studio.js     the 3D paper: bending sheets, light and soft shadows (WebGL2, no libraries)
-  scenes.js     what the paper does: floating in the ink, landing in the editor, scroll story
+  scenes.js     what the paper does: floating beside the features, landing in the editor, turning over into the invoice, scroll story
   demo.js       the live editor
   config.js     ← the ONLY file you edit for links
   favicon.ico
   404.html      "page not found" page (Netlify and GitHub Pages use it automatically)
   robots.txt, site.webmanifest, .nojekyll   small files hosts and browsers look for
-  assets/       app/ screenshots in light and dark (WebP), fonts/, papers*.webp (still pictures for browsers without 3D), og-image.jpg (link preview), logo.svg, favicon.png
+  assets/       app/ screenshots in light and dark (WebP), fonts/, paper.webp and paper-ar.webp (still pictures for browsers without 3D), og-image.jpg (link preview), logo.svg, favicon.png
 ```
 
 ## Live site
@@ -96,7 +96,7 @@ Bricolage Grotesque (English) and Alexandria (Arabic) are served from `assets/fo
 
 ## Design
 
-Ink on paper: a pale wall, near-black text, ink blue (`#2a16d9`) and highlighter yellow (`#d5e926`). Text over ink inverts, so it stays readable. One sheet of paper floats in the ink, flies down the page and becomes the page in the editor. The colours are variables at the top of `style.css`.
+Ink on paper: a pale wall, near-black text, ink blue (`#2a16d9`) and highlighter yellow (`#d5e926`). Text over ink inverts, so it stays readable. The first screen is only ink. Under it one sheet of paper floats beside the features, lands in the editor, lifts out again and turns over into the scanned invoice. The colours are variables at the top of `style.css`.
 
 - `scenes.js` measures how long the graphics card needs and draws fewer pixels on slow computers.
 - Visitors who turned on "reduce motion" see the same pages without movement. Browsers without WebGL2 see a still picture and a plain list.

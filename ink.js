@@ -32,12 +32,12 @@
       "b=texture(pr,v-vec2(0.,px.y)).x,t=texture(pr,v+vec2(0.,px.y)).x;o=vec4(texture(vel,v).xy-.5*vec2(r-l,t-b),0.,1.);}",
     probe: HEAD + "uniform sampler2D a;void main(){o=vec4(step(.3,texture(a,v).x));}",
     /* Smooth (bicubic) read of the ink, then one hard edge and a faint wet halo. */
-    show: HEAD + "uniform sampler2D dye;uniform vec3 paper,ink,rim;uniform float thr,lip,ar,t;" +
+    show: HEAD + "uniform sampler2D dye;uniform vec3 paper,ink,rim;uniform float lip,ar,t;" +
       "float s(vec2 u){vec2 c=u/px-.5,f=fract(c);c-=f;vec2 f2=f*f,f3=f2*f,w0=(1.-f)*(1.-f)*(1.-f)/6.,w1=(4.-6.*f2+3.*f3)/6.,w3=f3/6.,w2=1.-w0-w1-w3," +
       "g0=w0+w1,g1=w2+w3,h0=(c-.5+w1/g0)*px,h1=(c+1.5+w3/g1)*px;" +
       "return g0.y*(g0.x*texture(dye,vec2(h0.x,h0.y)).x+g1.x*texture(dye,vec2(h1.x,h0.y)).x)+g1.y*(g0.x*texture(dye,vec2(h0.x,h1.y)).x+g1.x*texture(dye,vec2(h1.x,h1.y)).x);}" +
-      "void main(){float d=s(v),w=clamp(fwidth(d)*.75,.002,.2),e=smoothstep(thr-w,thr+w,d);" +
-      "float h=smoothstep(thr-.2,thr,d)*.06*step(thr,.95);vec3 c=mix(paper,ink,max(e,h));" +
+      "void main(){float d=s(v),w=clamp(fwidth(d)*.75,.002,.2),e=smoothstep(.3-w,.3+w,d);" +
+      "float h=smoothstep(.1,.3,d)*.06;vec3 c=mix(paper,ink,max(e,h));" +
       /* lip: the top edge is a wave, with the colour of the section above on the other side */
       "if(lip>0.){float x=v.x*ar,q=1.-v.y-lip*(.52+.3*sin(x*3.1+t*.4)+.16*sin(x*7.3-t*.55+1.)),z=fwidth(q);c=mix(rim,c,smoothstep(-z,z,q));}o=vec4(c,1.);}"
   };
@@ -50,7 +50,7 @@
   function InkField(canvas, opt) {
     var self = this, gl, prog = {}, vel, dye, prs, dv, cu;
     var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var paper = hex(opt.paper), ink = hex(opt.ink), flow = opt.flow || 1, rim = hex(opt.rim || opt.paper), drained = 0, wake = [];
+    var paper = hex(opt.paper), ink = hex(opt.ink), flow = opt.flow || 1, rim = hex(opt.rim || opt.paper);
     var visible = false, raf = 0, last = 0, clock = 0, idleFrom = -9, seeded = false;
     var keep = [[2, 2, 2, 2], [2, 2, 2, 2], [2, 2, 2, 2]]; // up to three boxes where ink dissolves, so small text stays readable
     var ptr = { x: 0, y: 0, has: false }, queue = [];
@@ -58,7 +58,7 @@
     try { gl = canvas.getContext("webgl2", { alpha: false, antialias: false, powerPreference: "low-power" }); } catch (e) {}
     if (!gl || !gl.getExtension("EXT_color_buffer_float") && !gl.getExtension("EXT_color_buffer_half_float")) { fail(); return; }
 
-    function fail() { cancelAnimationFrame(raf); raf = 0; canvas.hidden = true; self.drain = self.stir = function () {}; self.failed = true; if (opt.onfail) opt.onfail(); }
+    function fail() { cancelAnimationFrame(raf); raf = 0; canvas.hidden = true; self.failed = true; if (opt.onfail) opt.onfail(); }
 
     function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
     function build() {
@@ -178,7 +178,7 @@
     }
     function clamp01(v) { return Math.max(0, Math.min(1, v)); }
 
-    function draw() { pass("show", null, { dye: dye.r }, { paper: paper, ink: ink, rim: rim, thr: .3 + drained * .8, lip: opt.lip ? opt.lip() : 0, ar: ar, t: clock }, dye.r); }
+    function draw() { pass("show", null, { dye: dye.r }, { paper: paper, ink: ink, rim: rim, lip: opt.lip ? opt.lip() : 0, ar: ar, t: clock }, dye.r); }
 
     function prime(n) { for (var i = 0; i < n; i++) { clock += 1 / 60; script(clock, 1 / 60); sim(1 / 60); } seeded = true; }
 
@@ -190,13 +190,12 @@
       if (!dye) { resize(); if (!dye) return; }
       clock += dt; seeded = true;
       var q; while ((q = queue.shift())) { splat(q[0], q[1], q[2], q[3], q[4], q[5]); idleFrom = clock; }
-      while ((q = wake.shift())) splat(q[0], q[1], q[2], q[3], q[4], q[5]);
-      if (drained < .5) script(clock, dt); sim(dt); draw();
+      script(clock, dt); sim(dt); draw();
     }
 
     function run() {
       if (self.failed) return;
-      if (visible && !document.hidden && drained < 1) {
+      if (visible && !document.hidden) {
         if (still) { resize(); if (dye && !seeded) prime(130); if (dye) draw(); return; }
         if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
       } else if (raf) { cancelAnimationFrame(raf); raf = 0; }
@@ -221,10 +220,6 @@
     document.addEventListener("visibilitychange", run);
 
     this.colors = function (p, i, r) { paper = hex(p); ink = hex(i); rim = hex(r || p); if (dye) draw(); };
-    /* 0: ink as usual, 1: all of it has soaked away (and nothing runs any more) */
-    this.drain = function (d) { if (d === drained || self.failed) return; drained = d; canvas.style.visibility = d >= 1 ? "hidden" : ""; run(); if (!raf && dye && d < 1) draw(); };
-    /* Something else moves through the ink, such as a sheet of paper. */
-    this.stir = function (x, y, dx, dy, amount, r) { if (raf && wake.length < 24) wake.push([x, y, dx, dy, amount, r]); };
     this.keepClear = function (els) {
       var c = canvas.getBoundingClientRect();
       if (!c.width) return;

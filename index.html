@@ -58,10 +58,7 @@
   </header>
 
   <main id="main">
-    <!-- FILM: the headline, then one page flies down into the working editor -->
-    <section class="film" id="film">
-      <div class="film-stage" id="filmStage">
-        <div class="hero" id="top">
+    <section class="hero" id="top">
       <canvas class="ink" id="heroInk" aria-hidden="true"></canvas>
       <div class="hero-in">
         <h1>
@@ -80,6 +77,21 @@
         <a class="btn btn-hi js-download" href="#install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="cta.download">Download for Windows</span></a>
         <a class="btn btn-solid" href="#try" data-i18n="cta.try">Try it on this page</a>
       </div>
+    </section>
+
+    <!-- FILM: the features with one sheet of paper beside them, then the sheet flies down into the working editor -->
+    <section class="film" id="film">
+      <div class="film-stage" id="filmStage">
+        <div class="feats" id="feats">
+          <div class="feats-in">
+            <h2 data-i18n="ft.title">A PDF you can change.</h2>
+            <ol id="ftList">
+            <li class="ft on"><h3><span data-i18n="ft1.t">Edit the text</span></h3><p data-i18n="ft1.d">Click a line and type.</p></li>
+            <li class="ft"><h3><span data-i18n="ft2.t">Sign it</span></h3><p data-i18n="ft2.d">Draw it once, then place it anywhere.</p></li>
+            <li class="ft"><h3><span data-i18n="ft3.t">Read a scan</span></h3><p data-i18n="ft3.d">OCR turns a photo of a page into text.</p></li>
+            <li class="ft"><h3><span data-i18n="ft4.t">Write in Arabic</span></h3><p data-i18n="ft4.d">Letters join and run from right to left.</p></li>
+            </ol>
+          </div>
         </div>
         <div class="demo-box" id="demoBox">
           <div class="demo-head" id="try">
@@ -279,10 +291,10 @@
     </section>
     <section class="donate" id="donate">
       <div class="wrap don-in">
-        <h2 data-i18n="don.title">Free for everyone.<br>Paid for by a few.</h2>
+        <h2 data-i18n="don.title">Useful? Buy it some ink.</h2>
         <div>
           <p data-i18n="don.sub">Inkly has no ads and nothing to sell you. Donations pay for the time it takes to build.</p>
-          <a class="btn btn-line js-donate" href="#donate"><span data-i18n="don.btn">Support Inkly</span></a>
+          <a class="btn btn-solid js-donate" href="#donate"><span data-i18n="don.btn">Support Inkly</span></a>
           <p class="note js-donate-soon" hidden data-i18n="don.soon">The donation link is coming soon. Thank you for wanting to help.</p>
           <p class="note js-donate-fine" hidden data-i18n="don.fine">Secure payment by Stripe. Choose any amount.</p>
         </div>

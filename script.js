@@ -18,6 +18,12 @@
     "hero.free": "مجاني، بلا حساب ولا علامة مائية.",
     "cta.download": "حمِّل لويندوز", "cta.try": "جرّبه في هذه الصفحة", "dl.soon": "رابط التحميل سيتوفر قريبًا.",
 
+    "ft.title": "ملف PDF يمكنك تغييره.",
+    "ft1.t": "عدِّل النص", "ft1.d": "انقر على أي سطر واكتب.",
+    "ft2.t": "وقِّع", "ft2.d": "ارسم توقيعك مرة، ثم ضعه أينما تريد.",
+    "ft3.t": "اقرأ صفحة ممسوحة", "ft3.d": "يحوِّل OCR صورة الصفحة إلى نص.",
+    "ft4.t": "اكتب بالعربية", "ft4.d": "تتصل الحروف وتُكتب من اليمين إلى اليسار.",
+
     "try.title": "هذا يعمل فعلًا. <mark>انقر على أي سطر.</mark>",
     "try.sub": "غيِّر النص، وانقل الصورة، ووقِّع، أو شغِّل OCR على الإيصال.",
     "d.export": "تصدير", "d.editText": "تعديل النص", "d.popHint": "Enter للتطبيق · Esc للإلغاء", "d.fontOrig": "الخط الأصلي",
@@ -69,7 +75,7 @@
     "q6": "هل يحافظ على الخطوط الأصلية؟", "a6": "يحافظ على الخط الأصلي متى أمكن، ويمكنك أيضًا اختيار الخط والحجم والخط العريض واللون بنفسك.",
     "q7": "كيف أحذفه؟", "a7": "احذف ملف " + L("Inkly.exe") + ". تبقى تواقيعك المحفوظة في مجلد Inkly داخل AppData إلى أن تحذفه أيضًا.",
 
-    "don.title": "مجاني للجميع.<br>ويدعمه القليل.", "don.sub": "لا إعلانات في Inkly ولا شيء يبيعه لك. التبرعات تغطي الوقت اللازم لتطويره.",
+    "don.title": "هل أفادك؟ اشترِ له حبرًا.", "don.sub": "لا إعلانات في Inkly ولا شيء يبيعه لك. التبرعات تغطي الوقت اللازم لتطويره.",
     "don.btn": "ادعم Inkly", "don.soon": "رابط التبرع سيتوفر قريبًا. شكرًا لرغبتك في المساعدة.", "don.fine": "دفع آمن عبر Stripe. اختر المبلغ الذي يناسبك.",
     "foot.tag": "محرِّر PDF مجاني لويندوز، بالعربية والإنجليزية.", "foot.donate": "تبرّع", "foot.rel": "كل الإصدارات", "foot.contact": "تواصل معنا"
   };
@@ -136,15 +142,15 @@
 
   /* ------------------------------- Ink --------------------------------- */
   var footInk = null, foot = $("foot");
-  function inkColors() { return root.getAttribute("data-theme") === "dark" ? { wall: "#0c0a1c", lit: "#141127" } : { wall: "#eef0f6", lit: "#f8f9fc" }; }
+  function inkColors() { return root.getAttribute("data-theme") === "dark" ? { wall: "#0c0a1c" } : { wall: "#eef0f6" }; }
   function startInk() {
     if (!window.InkField) return; var c = inkColors();
     window.HeroInk = new InkField($("heroInk"), { paper: c.wall, ink: "#2a16d9", area: $("top") });
-    /* The last screen begins as a wave of ink that runs into the section above it. */
-    footInk = new InkField($("footInk"), { paper: "#2a16d9", ink: "#d5e926", rim: c.lit, area: foot, left: .58, right: .46, flow: .62, dose: 1.5, cover: .2, lip: function () { return parseFloat(getComputedStyle(foot).getPropertyValue("--lip")) / 100 * innerHeight / foot.offsetHeight; }, onfail: function () { foot.classList.add("dry"); } });
+    /* The last screen begins as a wave of ink that runs into the yellow above it. */
+    footInk = new InkField($("footInk"), { paper: "#2a16d9", ink: "#d5e926", rim: "#d5e926", area: foot, left: .58, right: .46, flow: .62, dose: 1.5, cover: .2, lip: function () { return parseFloat(getComputedStyle(foot).getPropertyValue("--lip")) / 100 * innerHeight / foot.offsetHeight; }, onfail: function () { foot.classList.add("dry"); } });
   }
   function keepClear() {
-    if (window.HeroInk && HeroInk.keepClear && scrollY < 40) HeroInk.keepClear([document.querySelector(".lead"), 76, document.querySelector(".hero-meta")]);
+    if (window.HeroInk && HeroInk.keepClear) HeroInk.keepClear([document.querySelector(".lead"), 76, document.querySelector(".hero-meta")]);
     if (footInk && footInk.keepClear) footInk.keepClear([document.querySelector(".foot-row")]);
   }
 
@@ -161,7 +167,7 @@
       root.setAttribute("data-theme", next);
       document.querySelector('meta[name="theme-color"]').content = next === "dark" ? "#0c0a1c" : "#eef0f6";
       try { localStorage.setItem("inkly-theme", next); } catch (e) {}
-      var c = inkColors(); if (HeroInk.colors) HeroInk.colors(c.wall, "#2a16d9"); if (footInk.colors) footInk.colors("#2a16d9", "#d5e926", c.lit);
+      var c = inkColors(); if (HeroInk.colors) HeroInk.colors(c.wall, "#2a16d9"); 
       showShot(shot); Scenes.refresh();
     }
     if (still || !document.startViewTransition) { set(); return; }
@@ -198,13 +204,13 @@
   });
   ht.addEventListener("input", function () {
     if (ht.textContent.length > 60) ht.textContent = ht.textContent.slice(0, 60);
-    ht.dir = "auto"; fitHeadline(); Scenes.headline();
+    ht.dir = "auto"; fitHeadline();
     var f = window.HeroInk, r = ht.getBoundingClientRect(), h = $("top").getBoundingClientRect();
     if (!f || !f.burst || still) return;
     var rtl = getComputedStyle(ht).direction === "rtl";
     f.burst(clamp(((rtl ? r.left : r.right) - h.left) / h.width, .02, .98), (r.top + r.height * .55 - h.top) / h.height, .006);
   });
-  ht.addEventListener("blur", function () { if (!ht.textContent.trim()) { ht.innerHTML = lang === "ar" ? AR["hero.t2"] : EN["hero.t2"]; fitHeadline(); Scenes.headline(); } getSelection().removeAllRanges(); });
+  ht.addEventListener("blur", function () { if (!ht.textContent.trim()) { ht.innerHTML = lang === "ar" ? AR["hero.t2"] : EN["hero.t2"]; fitHeadline(); } getSelection().removeAllRanges(); });
   ht.addEventListener("keydown", function (e) { if (e.key === "Escape") ht.blur(); });
 
   /* ------------------------------- Nav --------------------------------- */
@@ -233,7 +239,7 @@
     if (w > room) arIn.style.fontSize = Math.max(28, z * room / w * .98) + "px";
   }
   arIn.addEventListener("input", broken); arIn.addEventListener("keydown", function (e) { if (e.key === "Enter") arIn.blur(); });
-  addEventListener("resize", function () { fitArabic(); fitHeadline(); keepClear(); Scenes.headline(); }); broken();
+  addEventListener("resize", function () { fitArabic(); fitHeadline(); keepClear(); Scenes.measure(); }); broken();
 
   /* ---------------------------- Screenshots ---------------------------- */
   /* name, then where the camera goes: centre x, centre y, zoom */
@@ -333,5 +339,5 @@
 
   $("year").textContent = new Date().getFullYear();
   startInk(); Scenes.start(); applyLang(); navState();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitArabic(); fitHeadline(); keepClear(); Scenes.headline(); cable.reset(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitArabic(); fitHeadline(); keepClear(); Scenes.measure(); cable.reset(); });
 })();
