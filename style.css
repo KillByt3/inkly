@@ -110,7 +110,7 @@ h1 > span { display: block; width: fit-content; }
 .hero-foot { display: flex; align-items: end; gap: clamp(28px, 5vw, 90px); padding-inline-end: 0; }
 .lead { max-width: 33em; font-size: clamp(1.125rem, 1.5vw, 1.45rem); line-height: 1.42; font-weight: 500; letter-spacing: -.01em; padding-bottom: 84px; }
 [lang="ar"] .lead { line-height: 1.75; letter-spacing: 0; font-weight: 400; }
-.hero-meta { margin-inline-start: auto; text-align: end; font-weight: 500; font-size: 1.0625rem; line-height: 1.5; }
+.hero-meta { flex: none; margin-inline-start: auto; text-align: end; font-weight: 500; font-size: 1.0625rem; line-height: 1.5; }
 .hero-cta { position: absolute; inset-inline-start: var(--pad); bottom: clamp(28px, 4.5vh, 52px); display: flex; gap: 10px; }
 
 /* Demo: styled like Inkly 1.1 */
