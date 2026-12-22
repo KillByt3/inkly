@@ -22,7 +22,7 @@
 
   var STR = {
     en: {
-      select: ["Select & Move", "Click any text to edit it. Drag text, images and shapes to move them. Pull the corner handle to resize."],
+      select: ["Select & Move", "Click any text to edit it. Drag anything to move it. Pull the round handle to resize."],
       text: ["Add text", "Click anywhere on the page to add new text. Try typing in Arabic too."],
       highlight: ["Highlight", "Drag across the page to highlight text."],
       rect: ["Rectangle", "Drag on the page to draw a rectangle."],
@@ -31,11 +31,11 @@
       kinds: { text: "Text", image: "Image", rect: "Rectangle", highlight: "Highlight", sign: "Signature", scan: "Scanned image" },
       saved: "Saved", unsaved: "Unsaved changes", newText: "New text",
       ocrRunning: "Recognizing text…",
-      ocrDone: "Recognized {n} lines of text · click any line to edit it",
+      ocrDone: "Recognized {n} lines. Click one to edit it.",
       ocrNone: "No scanned content left. Press Reset to try again.",
       exported: "{f} export ready. This is a demo, so nothing was downloaded.",
       undone: "Undone", redone: "Redone", nothingUndo: "Nothing to undo", nothingRedo: "Nothing to redo",
-      reset: "Demo reset", signed: "Signature placed · drag to move, pull the handle to resize",
+      reset: "Demo reset", signed: "Signature placed. Drag it where you want it.",
       deleted: "Deleted", applied: "Text updated",
       formats: { PDF: "Standard document", DOCX: "Word", XLSX: "Excel", PPTX: "PowerPoint", PNG: "Images", JPG: "Compact images", TIFF: "Multi-page image", SVG: "Vector graphics", HTML: "Web page", MD: "Markdown", TXT: "Plain text", EPUB: "E-book" }
     },
@@ -219,7 +219,7 @@
     return o;
   }
 
-  var SIGNATURE = '<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M6 44c10-2 14-30 22-30s-4 34 6 34 12-28 20-28-2 26 8 26 10-22 18-22 0 20 10 20 12-18 20-18 2 16 12 16c10 0 16-10 24-14M40 52c40-4 90-6 150-10" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var SIGNATURE = '<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M31 13C22 6 9 13 15 22c5 7 17 8 13 18-4 9-19 9-21 1M52 33c-8-6-17 2-13 9 4 5 12-1 13-9 0 6 0 11 6 9 5-2 5-10 9-13 0 4 4 4 6 3-3 5-3 10 1 10 6-1 7-9 14-12-7-2-13 6-9 11 4 4 10-3 11-9 0 6 1 10 5 9 8-3 17-22 18-33-4 12-7 24-7 32M124 9c-4 11-6 22-7 33M104 29c10-4 21-5 30-3-7-1-13 7-9 12 4 4 10-3 11-9-1 6 1 10 5 9 7-2 9-10 15-11-8-3-14 6-10 10 4 4 9-3 14-29-4 14-7 25-3 28 5 2 8-10 14-10-8-2-13 6-9 10 4 3 9-3 13-29-4 15-6 26-2 29 5 1 9-4 13-8"/></svg>';
 
   /* ---------------- pointer handling ---------------- */
   page.addEventListener("pointerdown", function (e) {
@@ -242,10 +242,10 @@
         : makeObj("rect", "shape", p.x, p.y, 0, 0);
       drag = { o: el, mode: "create", sx: p.x, sy: p.y, spx: p.px, spy: p.py, moved: false };
     } else if (tool === "sign") {
-      var w = 30, h = 9;
+      var w = 34, h = 7.6;
       var s = makeObj("sign", "sig", clamp(p.x - w / 2, 0, 100 - w), clamp(p.y - h / 2, 0, 100 - h), w, h);
       s.innerHTML = SIGNATURE;
-      s.style.color = "#1d2a8a";
+      s.style.color = "#2a16d9";
       setTool("select");
       select(s);
       push();
@@ -331,7 +331,7 @@
 
   function placePop(o) {
     var r = o.getBoundingClientRect(), c = canvas.getBoundingClientRect();
-    var pw = Math.min(400, c.width - 16);
+    var pw = Math.min(450, c.width - 16);
     pop.style.width = pw + "px";
     var left = clamp(r.left - c.left, 8, c.width - pw - 8);
     var top = r.bottom - c.top + canvas.scrollTop + 8;
@@ -363,10 +363,10 @@
     });
   }
   function toHex(c) {
-    if (!c) return "#111111";
+    if (!c) return "#14142b";
     if (c[0] === "#") return c.toLowerCase();
     var m = c.match(/\d+/g);
-    if (!m) return "#111111";
+    if (!m) return "#14142b";
     return "#" + m.slice(0, 3).map(function (n) { return ("0" + (+n).toString(16)).slice(-2); }).join("");
   }
   function livePreview() {
@@ -545,6 +545,7 @@
       b.title = v;
       b.setAttribute("aria-label", v);
     });
+    demo.querySelectorAll(".demo-side, .dm-card, .demo-pop").forEach(function (p) { p.dir = document.documentElement.dir; });
     setTool(tool);
     setStatus(dirty);
     if (sel) document.getElementById("demoSelName").textContent = s.kinds[sel.getAttribute("data-kind")] || "";

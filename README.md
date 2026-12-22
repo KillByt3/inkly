@@ -6,13 +6,14 @@ A static one-page site (HTML + CSS + JS, no build step) with dark/light themes a
 website/
   index.html    page content (English text lives here)
   style.css     styles
-  script.js     theme, language (Arabic text lives here), gallery, links
+  script.js     language (Arabic text lives here), theme, links, scroll story, screenshots
+  ink.js        the live ink in the hero and footer (WebGL2, no libraries)
   demo.js       the interactive "See it in action" editor demo
   config.js     ← the ONLY file you edit for links
   favicon.ico
   404.html      "page not found" page (Netlify and GitHub Pages use it automatically)
   robots.txt, site.webmanifest, .nojekyll   small files hosts and browsers look for
-  assets/       screenshots (WebP), og-image.jpg (link preview), logo.svg, favicon.png
+  assets/       app/ screenshots in light and dark (WebP), fonts/, og-image.jpg (link preview), logo.svg, favicon.png
 ```
 
 ## Live site
@@ -68,7 +69,7 @@ Don't put the EXE inside the website folder: GitHub Pages and Git reject files o
 - [ ] `STRIPE_DONATE_URL` set, and **Support Inkly** opens your Stripe page. Make one test payment in Stripe test mode first if you like.
 - [ ] `VERSION` and `FILE_SIZE_MB` match the EXE you uploaded.
 - [ ] Link previews and search use the full site address in `index.html` (canonical, `og:url`, `og:image`), `robots.txt` and `sitemap.xml`. If the address changes (for example to Vercel or your own domain), replace it in those three files.
-- [ ] Open the site on a phone, switch to Arabic and to the light theme once.
+- [ ] Open the site on a phone, switch to Arabic and to the dark theme once.
 
 ## Preview locally
 
@@ -84,8 +85,12 @@ then visit http://localhost:8000.
 
 - English: edit the text in `index.html`.
 - Arabic: edit the `AR` object at the top of `script.js` (same keys as the `data-i18n` attributes in the HTML).
-- Screenshot captions: `EXTRA.en.caps` and `EXTRA.ar.caps` in `script.js`.
+- Screenshot captions: `X.en.caps` and `X.ar.caps` in `script.js`.
 
 ## Fonts
 
-The site loads Geist (English) and IBM Plex Sans Arabic (Arabic) from Google Fonts, linked in the head of `index.html`. If you prefer no outside requests at all, remove those three `<link>` lines: the site falls back to Segoe UI and still looks fine.
+Bricolage Grotesque (English) and Alexandria (Arabic) are served from `assets/fonts/`, so the page makes no requests to other sites. Both are free under the SIL Open Font License.
+
+## Colours
+
+The ink `#2a16d9` and the highlighter `#d5e926` are exact opposites. The hero and footer text is white with `mix-blend-mode: difference`, so it turns yellow by itself wherever ink runs under it. If you change one colour, change the other to its opposite (255 minus each value).
