@@ -25,16 +25,18 @@
   function wall(k) { return dark ? { r: 0, g: 0, b: .01, a: .62 * k } : { r: .05, g: .07, b: .15, a: .36 * k }; }
 
   /* ------------------------------------------------------------- the first screen */
-  /* The sheet fills the space the headline leaves free. x and w are parts of that space, y is a part of its height. */
+  /* The sheet fills the space the headline leaves free. x and w are parts of that space, y is a part of its height.
+   * On tall screens it hangs between the headline and the text, beside the small hint
+   * (or under it, on a narrow phone), and must not cover either. A turned sheet is about 1.2 times as wide as w. */
   var WIDE = { x: .535, y: .47, z: 170, w: .69, rx: .2, ry: -.4, rz: .13, curl: .95, wave: -.34, dir: .42 };
-  var TALL = { x: .54, y: .52, z: 90, w: .64, rx: .14, ry: -.36, rz: .12, curl: .7, wave: -.26, dir: .35 };
+  var TALL = { y: .49, z: 90, w: .59, rx: .14, ry: -.36, rz: .12, curl: .7, wave: -.26, dir: .35 };
   var main = null, F = null, landed = null, free = 0, splashed = false, was = null;
 
   function measureFilm() {
     var r = filmStage.getBoundingClientRect(), t = demo.style.transform; demo.style.transform = "none";
     var p = page.getBoundingClientRect(), d = demo.getBoundingClientRect(); demo.style.transform = t;
     var h = hero.querySelector("h1").getBoundingClientRect(), l = hero.querySelector(".lead").getBoundingClientRect(), o = heroIn.getBoundingClientRect().top, b = hero.querySelector(".edit").getBoundingClientRect();
-    F = { free: rtl ? b.left - r.left : r.right - b.right, gap: h.bottom - o, room: Math.max(120, l.top - h.bottom), x: p.left - r.left + p.width / 2, y: p.top - r.top + p.height / 2, w: p.width, h: p.height, top: d.top - r.top };
+    F = { free: rtl ? b.left - r.left : r.right - b.right, gap: h.bottom - o, room: Math.max(120, l.top - h.bottom), x: p.left - r.left + p.width / 2, y: p.top - r.top + p.height / 2, w: p.width, h: p.height, top: d.top - r.top, hint: hero.querySelector(".edit-tip").offsetWidth + 24 };
   }
   function filmProgress() { if (still) return 0; var r = film.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - filmStage.offsetHeight), 0, 1); }
 
@@ -66,8 +68,9 @@
 
     var room = clamp(F.free, H * .36, W * .5); free = free && !still ? free + (room - free) * (1 - Math.exp(-dt * 7)) : room;
     var o = still ? { x: 0, y: 0, z: 0, r: 0, t: 0, u: 0 } : spring(s, dt), d = still ? 0 : 1 - out(ramp(t, .35, 2.1));
-    s.on = true; s.alpha = 1; s.w = tall ? a.w * Math.min(F.room, W * .95) : Math.min(a.w * free, H * .5); s.h = s.w * s.ratio;
-    s.x = (tall ? a.x * W : W - a.x * free); if (rtl) s.x = W - s.x; s.y = tall ? F.gap + a.y * F.room : a.y * H; s.z = a.z;
+    var under = tall && a.w * F.room * 1.2 > W - F.hint ? 34 : 0, space = F.room - under;
+    s.on = true; s.alpha = 1; s.w = tall ? a.w * Math.min(space, W * .95) : Math.min(a.w * free, H * .5); s.h = s.w * s.ratio;
+    s.x = (tall ? under ? W * .56 : (F.hint + W) / 2 : W - a.x * free); if (rtl) s.x = W - s.x; s.y = tall ? F.gap + under + a.y * space : a.y * H; s.z = a.z;
     s.x += (Math.sin(t * .37) * 9 * f - mouse.sx * a.z * .07 + o.x) * live; s.y += (Math.sin(t * .51) * (tall ? 6 : 13) * f - mouse.sy * a.z * .06 + o.y) * live; s.z += (Math.sin(t * .43) * 14 * f + o.z) * live;
     s.rx = a.rx + (Math.sin(t * .47) * .055 * f + mouse.sy * .07 + o.u) * live; s.ry = a.ry * m + (Math.sin(t * .39) * .07 * f - mouse.sx * .09 + o.t) * live; s.rz = a.rz * m + (Math.sin(t * .29) * .03 * f + o.r) * live;
     s.curl = a.curl * m + (Math.sin(t * .66) * .13 * f + clamp(o.t, -.6, .6) * .8) * live; s.wave = a.wave * m; s.dir = m > 0 ? a.dir : PI - a.dir; if (m < 0) s.curl = -s.curl; s.flut = (.035 + d * .22) * f * live; s.phase = t * 1.7;
