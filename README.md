@@ -6,14 +6,16 @@ A static one-page site (HTML + CSS + JS, no build step) with dark/light themes a
 website/
   index.html    page content (English text lives here)
   style.css     styles
-  script.js     language (Arabic text lives here), theme, links, scroll story, screenshots
-  ink.js        the live ink in the hero and footer (WebGL2, no libraries)
-  demo.js       the interactive "See it in action" editor demo
+  script.js     language (Arabic text lives here), theme, links, screenshots, the network cable
+  papers.js     draws the documents on the pages (poster, chart, contract, invoice, the 12 formats)
+  studio.js     the 3D paper: bending sheets, light and soft shadows (WebGL2, no libraries)
+  scenes.js     what the paper does: first screen, landing in the editor, scroll story, last screen
+  demo.js       the live editor
   config.js     ← the ONLY file you edit for links
   favicon.ico
   404.html      "page not found" page (Netlify and GitHub Pages use it automatically)
   robots.txt, site.webmanifest, .nojekyll   small files hosts and browsers look for
-  assets/       app/ screenshots in light and dark (WebP), fonts/, og-image.jpg (link preview), logo.svg, favicon.png
+  assets/       app/ screenshots in light and dark (WebP), fonts/, papers.webp (still picture for browsers without 3D), og-image.jpg (link preview), logo.svg, favicon.png
 ```
 
 ## Live site
@@ -85,12 +87,16 @@ then visit http://localhost:8000.
 
 - English: edit the text in `index.html`.
 - Arabic: edit the `AR` object at the top of `script.js` (same keys as the `data-i18n` attributes in the HTML).
-- Screenshot captions: `X.en.caps` and `X.ar.caps` in `script.js`.
+- Text on the pages themselves: `papers.js`. Which part of a screenshot is shown: `SHOTS` in `script.js`.
 
 ## Fonts
 
-Bricolage Grotesque (English) and Alexandria (Arabic) are served from `assets/fonts/`, so the page makes no requests to other sites. Both are free under the SIL Open Font License.
+Mona Sans (English) and Alexandria (Arabic) are served from `assets/fonts/`, so the page makes no requests to other sites. Both are free under the SIL Open Font License.
 
-## Colours
+## Design
 
-The ink `#2a16d9` and the highlighter `#d5e926` are exact opposites. The hero and footer text is white with `mix-blend-mode: difference`, so it turns yellow by itself wherever ink runs under it. If you change one colour, change the other to its opposite (255 minus each value).
+The page is a photo studio for paper: a plain light grey wall, black text, and one blue (`#1d2ff2`) for things you can press. All other colour comes from the documents. The colours are variables at the top of `style.css`.
+
+- `scenes.js` measures how long the graphics card needs and draws fewer pixels on slow computers.
+- Visitors who turned on "reduce motion" see the same pages without movement. Browsers without WebGL2 see a still picture and a plain list.
+- To look at one exact moment, scroll there and type `Scenes.at(6)` in the browser console. `Scenes.play()` continues.

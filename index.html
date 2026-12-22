@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inkly | Free PDF editor for Windows, Arabic &amp; English</title>
   <meta name="description" content="Inkly is a free PDF editor for Windows. Click a line to change it, type Arabic right-to-left, sign, read scans with OCR and export to 12 formats. Your files stay on your PC.">
-  <meta name="theme-color" content="#eef0f6">
-  <meta property="og:title" content="Inkly: rewrite any PDF. Free, for Windows.">
+  <meta name="theme-color" content="#e6e8eb">
+  <meta property="og:title" content="Inkly: edit the PDF itself. Free, for Windows.">
   <meta property="og:description" content="Click a line and change it, in English or Arabic. Sign, OCR and export to 12 formats. Your files stay on your PC.">
   <link rel="canonical" href="https://killbyt3.github.io/inkly/">
   <meta property="og:url" content="https://killbyt3.github.io/inkly/">
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/favicon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script>
     // Apply the saved theme and language before the first paint.
@@ -45,10 +45,9 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8c4 5.2 7.4 9 7.4 13.2a7.4 7.4 0 0 1-14.8 0C4.6 10.800 8 7 12 1.800z"/></svg><span>Inkly</span>
     </a>
     <nav class="nav-links" aria-label="Main">
-      <a href="#try" data-i18n="nav.try">Try it</a>
-      <a href="#tools" data-i18n="nav.tools">Tools</a>
+      <a href="#story" data-i18n="nav.story">How it works</a>
+      <a href="#tour" data-i18n="nav.tools">Tools</a>
       <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
-      <a href="#install" data-i18n="nav.install">Install</a>
       <a href="#faq" data-i18n="nav.faq">Questions</a>
     </nav>
     <div class="nav-end">
@@ -59,36 +58,24 @@
   </header>
 
   <main id="main">
-    <!-- HERO -->
-    <section class="hero" id="top">
-      <canvas class="ink" id="heroInk" aria-hidden="true"></canvas>
-      <div class="hero-in">
-        <h1>
-          <span class="l1" data-i18n="hero.t1">Rewrite</span>
-          <span class="edit" id="heroEdit"><span class="edit-t" id="heroText" data-i18n="hero.t2">any PDF.</span><i class="hd a"></i><i class="hd b"></i><i class="hd c"></i><i class="hd d"></i><em class="edit-tip" id="heroTip" data-i18n="hero.tip">Click to edit this headline</em></span>
-        </h1>
-        <div class="hero-foot">
-          <p class="lead" data-i18n="hero.lead">Inkly is a free PDF editor for Windows. Click a line and change it, in English or Arabic. Sign it, read scans with OCR, export to 12 formats.</p>
-          <div class="hero-meta">
-            <p data-i18n="hero.free">Free. No account, no watermark.</p>
-            <p class="js-size"></p>
+    <!-- FILM: the headline, then one page flies down into the working editor -->
+    <section class="film" id="film">
+      <div class="film-stage" id="filmStage">
+        <div class="hero" id="top">
+          <h1><span data-i18n="hero.t1">Edit the</span><br><span data-i18n="hero.t2">PDF itself.</span></h1>
+          <p class="lead" data-i18n="hero.lead">Click any line on the page and change it, in English or Arabic. Inkly is a free PDF editor for Windows.</p>
+          <div class="cta">
+            <a class="btn btn-blue js-download" href="#install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="cta.download">Download for Windows</span></a>
+            <a class="btn btn-line" href="#try" data-i18n="cta.try">Try it here</a>
           </div>
+          <p class="meta js-size"></p>
         </div>
-      </div>
-      <div class="hero-cta">
-        <a class="btn btn-hi js-download" href="#install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="cta.download">Download for Windows</span></a>
-        <a class="btn btn-solid" href="#try" data-i18n="cta.try">Try it on this page</a>
-      </div>
-    </section>
-
-    <!-- LIVE EDITOR -->
-    <section class="sec try" id="try">
-      <div class="wrap head">
-        <h2 data-i18n="try.title">Not a screenshot. <mark>Click a line.</mark></h2>
-        <p class="sub" data-i18n="try.sub">This is a small working copy of the editor. Change the text, move the photo, sign it, or run OCR on the scanned receipt.</p>
-      </div>
-      <div class="wrap wide">
-        <div class="demo" id="demo" dir="ltr">
+        <div class="demo-box" id="demoBox">
+          <div class="demo-head" id="try">
+            <h2 data-i18n="try.title">This one works. Click a line.</h2>
+            <p data-i18n="try.sub">Change the text, move the photo, sign it, or run OCR on the receipt.</p>
+          </div>
+          <div class="demo" id="demo" dir="ltr">
           <div class="demo-bar">
             <span class="demo-logo"><img src="assets/logo.svg" width="26" height="26" alt=""><b>Inkly</b></span>
             <span class="demo-file"><b class="demo-fname">Marsa season report.pdf</b><span class="demo-status" id="demoStatus"></span></span>
@@ -133,7 +120,7 @@
                   <select id="dpFont" aria-label="Font"><option value="" data-i18n="d.fontOrig">Original font</option><option value="serif">Serif</option><option value="mono">Mono</option></select>
                   <select id="dpSize" aria-label="Size"><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option><option>32</option></select>
                   <button type="button" id="dpBold" class="dp-bold" aria-pressed="false" aria-label="Bold">B</button>
-                  <span class="dp-colors" id="dpColors"><button type="button" data-c="#14142b" style="background:#14142b" aria-label="Black"></button><button type="button" data-c="#2a16d9" style="background:#2a16d9" aria-label="Ink"></button><button type="button" data-c="#d92f2f" style="background:#d92f2f" aria-label="Red"></button><button type="button" data-c="#0a7d4f" style="background:#0a7d4f" aria-label="Green"></button></span>
+                  <span class="dp-colors" id="dpColors"><button type="button" data-c="#14142b" style="background:#14142b" aria-label="Black"></button><button type="button" data-c="#1d2ff2" style="background:#1d2ff2" aria-label="Ink"></button><button type="button" data-c="#d92f2f" style="background:#d92f2f" aria-label="Red"></button><button type="button" data-c="#0a7d4f" style="background:#0a7d4f" aria-label="Green"></button></span>
                 </div>
                 <div class="dp-actions">
                   <button type="button" class="dp-del" data-act="pop-delete" data-i18n="d.delete">Delete</button><span class="demo-spacer"></span>
@@ -148,7 +135,7 @@
               <p id="demoHint"></p>
               <div class="ds-sel" id="demoSel" hidden>
                 <div class="ds-selname"><span data-i18n="d.selected">Selected</span>: <span id="demoSelName"></span></div>
-                <div class="ds-swatches" id="demoSwatches"><button type="button" data-c="#14142b" style="background:#14142b" aria-label="Black"></button><button type="button" data-c="#2a16d9" style="background:#2a16d9" aria-label="Ink"></button><button type="button" data-c="#e5484d" style="background:#e5484d" aria-label="Red"></button><button type="button" data-c="#12a150" style="background:#12a150" aria-label="Green"></button><button type="button" data-c="#f5b400" style="background:#f5b400" aria-label="Yellow"></button></div>
+                <div class="ds-swatches" id="demoSwatches"><button type="button" data-c="#14142b" style="background:#14142b" aria-label="Black"></button><button type="button" data-c="#1d2ff2" style="background:#1d2ff2" aria-label="Ink"></button><button type="button" data-c="#e5484d" style="background:#e5484d" aria-label="Red"></button><button type="button" data-c="#12a150" style="background:#12a150" aria-label="Green"></button><button type="button" data-c="#f5b400" style="background:#f5b400" aria-label="Yellow"></button></div>
                 <button type="button" class="ds-del" data-act="delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg><span data-i18n="d.delete">Delete</span></button>
               </div>
               <div class="ds-btns">
@@ -166,75 +153,52 @@
             </div>
           </div>
         </div>
+        </div>
       </div>
     </section>
 
-    <!-- STORY: one scan, start to finish -->
+    <!-- STORY: one scanned invoice, start to finish -->
     <section class="story" id="story" aria-labelledby="storyT">
-      <div class="stage">
-        <div class="stage-copy">
-          <h2 id="storyT" data-i18n="st.title">One scan, start to finish</h2>
-          <ol class="sts">
-            <li class="st on"><h3 data-i18n="s1.t">It starts as a picture.</h3><p data-i18n="s1.d">A scanned invoice is only a photo of paper. You can’t click a single word in it.</p></li>
-            <li class="st"><h3 data-i18n="s2.t">OCR reads it.</h3><p data-i18n="s2.d">Inkly turns the picture into real text with the OCR built into Windows. Arabic and English.</p></li>
-            <li class="st"><h3 data-i18n="s3.t">The total is wrong. Fix it.</h3><p data-i18n="s3.d">Click the line, type, press Enter. Inkly keeps the original font when it can.</p></li>
-            <li class="st"><h3 data-i18n="s4.t">Add a line in Arabic.</h3><p data-i18n="s4.d">The letters join and the line runs right to left, on the same page as the English.</p></li>
-            <li class="st"><h3 data-i18n="s5.t">Highlight it, then sign.</h3><p data-i18n="s5.d">Draw, type or upload your signature once. It stays on your PC, ready for the next page.</p></li>
-            <li class="st"><h3 data-i18n="s6.t">Send it as anything.</h3><p data-i18n="s6.d">Export to 12 formats. Every edit you made goes with it.</p></li>
-          </ol>
-          <div class="well" aria-hidden="true"><i id="stBar"></i></div>
-        </div>
-        <div class="stage-doc" aria-hidden="true" dir="ltr">
-          <div class="fan" id="stFan"><span class="fmt">PDF</span><span class="fmt">DOCX</span><span class="fmt">XLSX</span><span class="fmt">PPTX</span><span class="fmt">PNG</span><span class="fmt">JPG</span><span class="fmt">TIFF</span><span class="fmt">SVG</span><span class="fmt">HTML</span><span class="fmt">MD</span><span class="fmt">TXT</span><span class="fmt">EPUB</span></div>
-          <div class="inv" id="stDoc">
-            <div class="inv-p" id="stClean">
-              <div class="iv-top"><b>Marsa Travel</b><span>14 Harbour Road</span></div>
-              <div class="iv-h">Invoice 2041</div>
-              <div class="iv-meta"><span>Billed to: Sara Haddad</span><span><span class="iv-due">Due 17 December 2026<i id="stHl"></i></span></span></div>
-              <div class="iv-row iv-th"><span>Item</span><span>Price</span></div>
-              <div class="iv-row"><span>Sea cabin, 3 nights</span><span>$540.00</span></div>
-              <div class="iv-row"><span>Guided boat tour</span><span>$120.00</span></div>
-              <div class="iv-row"><span>Breakfast</span><span>$45.00</span></div>
-              <div class="iv-row iv-tot"><span>Total</span><span class="iv-edit" id="stEdit"><span id="stTot">$507.00</span><i class="hd a"></i><i class="hd b"></i><i class="hd c"></i><i class="hd d"></i></span></div>
-              <div class="iv-ar" dir="rtl"><span id="stAr">شكرًا لاختياركم رحلاتنا، ونراكم في الربيع.</span></div>
-              <div class="iv-sig" id="stSig"><svg viewBox="0 0 200 60" aria-hidden="true"><path pathLength="1" d="M31 13C22 6 9 13 15 22c5 7 17 8 13 18-4 9-19 9-21 1M52 33c-8-6-17 2-13 9 4 5 12-1 13-9 0 6 0 11 6 9 5-2 5-10 9-13 0 4 4 4 6 3-3 5-3 10 1 10 6-1 7-9 14-12-7-2-13 6-9 11 4 4 10-3 11-9 0 6 1 10 5 9 8-3 17-22 18-33-4 12-7 24-7 32M124 9c-4 11-6 22-7 33M104 29c10-4 21-5 30-3-7-1-13 7-9 12 4 4 10-3 11-9-1 6 1 10 5 9 7-2 9-10 15-11-8-3-14 6-10 10 4 4 9-3 14-29-4 14-7 25-3 28 5 2 8-10 14-10-8-2-13 6-9 10 4 3 9-3 13-29-4 15-6 26-2 29 5 1 9-4 13-8"/></svg><span>Signature</span></div>
-            </div>
-            <div class="inv-scan" id="stScan"></div>
-            <i class="beam" id="stBeam"></i>
-          </div>
+      <div class="story-stage" id="storyStage">
+        <div class="story-copy">
+          <h2 class="vh" id="storyT" data-i18n="st.title">One scan, start to finish</h2>
+          <ol class="sts"><li class="st on"><h3 data-i18n="s1.t">It starts as a picture.</h3><p data-i18n="s1.d">A scanned invoice is a photo of paper. There is not one word in it you can click.</p></li><li class="st"><h3 data-i18n="s2.t">Then the lights come on.</h3><p data-i18n="s2.d">OCR reads the scan, in Arabic and English, and leaves real text behind.</p></li><li class="st"><h3 data-i18n="s3.t">The total is wrong. Fix it.</h3><p data-i18n="s3.d">Click the number, type the right one, press Enter. The font stays the same when it can.</p></li><li class="st"><h3 data-i18n="s4.t">Add a line in Arabic.</h3><p data-i18n="s4.d">The letters join up and the line runs from right to left, on the same page as the English.</p></li><li class="st"><h3 data-i18n="s5.t">Highlight it. Sign it.</h3><p data-i18n="s5.d">Your signature is stored on your PC, ready for the next page.</p></li><li class="st"><h3 data-i18n="s6.t">Send it as anything.</h3><p data-i18n="s6.d">Twelve formats. Every change you made goes with it.</p></li></ol>
+          <p class="fmt-row" id="stFmts" dir="ltr" aria-hidden="true"><span class="fmt">PDF</span><span class="fmt">DOCX</span><span class="fmt">XLSX</span><span class="fmt">PPTX</span><span class="fmt">PNG</span><span class="fmt">JPG</span><span class="fmt">TIFF</span><span class="fmt">SVG</span><span class="fmt">HTML</span><span class="fmt">MD</span><span class="fmt">TXT</span><span class="fmt">EPUB</span></p>
+          <div class="bar" aria-hidden="true"><i id="stBar"></i></div>
         </div>
       </div>
     </section>
 
-    <!-- ARABIC -->
+    <!-- ARABIC: type it yourself -->
     <section class="arabic" id="arabic">
-      <div class="wrap ar-head">
-        <h2 data-i18n="ar.title">Arabic that reads like Arabic</h2>
-        <p data-i18n="ar.sub">In a lot of software the letters come apart and run backwards. <bdi lang="ar">حبر</bdi>, the word for ink, turns into <bdi lang="ar">ربح</bdi>, which means profit. Inkly joins the letters and sets them right to left.</p>
-      </div>
-      <div class="cmp" id="cmp" dir="ltr">
-        <div class="cmp-l good" aria-hidden="true" lang="ar"><span dir="rtl">حبر</span></div>
-        <div class="cmp-l bad" aria-hidden="true" lang="ar"><span class="iso"><i>ح</i><i>ب</i><i>ر</i></span></div>
-        <span class="cmp-tag t-bad" data-i18n="ar.bad">Broken</span>
-        <span class="cmp-tag t-good" data-i18n="ar.good">In Inkly</span>
-        <i class="cmp-bar" aria-hidden="true"><b></b></i>
-        <input type="range" id="cmpRange" min="4" max="96" value="42" data-i18n-aria="ar.slide" aria-label="Compare broken Arabic with Inkly">
+      <div class="wrap">
+        <div class="ar-top">
+          <h2 data-i18n="ar.title">Type something in Arabic.</h2>
+          <p data-i18n="ar.sub">In many editors the letters come apart and run backwards. Inkly joins them and writes from right to left.</p>
+        </div>
+        <label class="vh" for="arIn" data-i18n="ar.label">Arabic text</label>
+        <input id="arIn" lang="ar" dir="rtl" value="اكتب هنا" maxlength="22" autocomplete="off" spellcheck="false">
+        <div class="ar-row"><span data-i18n="ar.good">In Inkly</span></div>
+        <p class="ar-bad" id="arBad" lang="ar" aria-hidden="true"></p>
+        <div class="ar-row"><span data-i18n="ar.bad">In many other editors</span></div>
       </div>
     </section>
 
-    <!-- REAL SCREENSHOTS -->
-    <section class="sec shots" id="screenshots">
-      <div class="wrap head">
-        <h2 data-i18n="sh.title">And this is the real app</h2>
-      </div>
-      <div class="wrap wide shots-in">
-        <div class="tabs" role="tablist" aria-orientation="vertical" id="shotTabs">
-          <button type="button" role="tab" id="tab0" aria-controls="shotPanel" aria-selected="true" tabindex="0" data-i="0" data-i18n="g0">Edit</button><button type="button" role="tab" id="tab1" aria-controls="shotPanel" aria-selected="false" tabindex="-1" data-i="1" data-i18n="g1">Highlight</button><button type="button" role="tab" id="tab2" aria-controls="shotPanel" aria-selected="false" tabindex="-1" data-i="2" data-i18n="g2">Sign</button><button type="button" role="tab" id="tab3" aria-controls="shotPanel" aria-selected="false" tabindex="-1" data-i="3" data-i18n="g3">OCR</button><button type="button" role="tab" id="tab4" aria-controls="shotPanel" aria-selected="false" tabindex="-1" data-i="4" data-i18n="g4">Export</button><button type="button" role="tab" id="tab5" aria-controls="shotPanel" aria-selected="false" tabindex="-1" data-i="5" data-i18n="g5">Signatures</button>
+    <!-- TOUR: the real app, with the camera moving in on each tool -->
+    <section class="sec tour" id="tour">
+      <div class="wrap">
+        <h2 data-i18n="to.title">Everything a page needs</h2>
+        <div class="tour-in">
+          <div class="tabs" role="tablist" aria-orientation="vertical" id="shotTabs"><button type="button" role="tab" id="tab0" aria-controls="shotPanel" aria-selected="true" tabindex="0" data-i="0"><b data-i18n="g0">Edit a line</b><span data-i18n="gd0">Click the text and a small editor opens on it, with font, size, bold and colour.</span></button><button type="button" role="tab" id="tab1" aria-controls="shotPanel" aria-selected="false" tabindex="-1" data-i="1"><b data-i18n="g1">Highlight</b><span data-i18n="gd1">Select words to highlight, underline, strike out, copy or edit them.</span></button><button type="button" role="tab" id="tab2" aria-controls="shotPanel" aria-selected="false" tabindex="-1" data-i="2"><b data-i18n="g2">Sign</b><span data-i18n="gd2">Draw your signature once, type it, or use a photo of it. Then place it anywhere.</span></button><button type="button" role="tab" id="tab3" aria-controls="shotPanel" aria-selected="false" tabindex="-1" data-i="3"><b data-i18n="g3">Read a scan</b><span data-i18n="gd3">OCR turns a scanned page into text you can click and correct.</span></button><button type="button" role="tab" id="tab4" aria-controls="shotPanel" aria-selected="false" tabindex="-1" data-i="4"><b data-i18n="g4">Fill in a form</b><span data-i18n="gd4">Type in the fields, tick the boxes, pick dates. Tab jumps to the next one.</span></button><button type="button" role="tab" id="tab5" aria-controls="shotPanel" aria-selected="false" tabindex="-1" data-i="5"><b data-i18n="g5">Find and replace</b><span data-i18n="gd5">Change a word or a name across the whole document at once.</span></button><button type="button" role="tab" id="tab6" aria-controls="shotPanel" aria-selected="false" tabindex="-1" data-i="6"><b data-i18n="g6">Sort the pages</b><span data-i18n="gd6">Drag pages into order. Rotate, duplicate, merge, extract or delete them.</span></button><button type="button" role="tab" id="tab7" aria-controls="shotPanel" aria-selected="false" tabindex="-1" data-i="7"><b data-i18n="g7">Lock with a password</b><span data-i18n="gd7">AES-256 encryption, and you decide if people may print, copy or edit.</span></button><button type="button" role="tab" id="tab8" aria-controls="shotPanel" aria-selected="false" tabindex="-1" data-i="8"><b data-i18n="g8">Shrink the file</b><span data-i18n="gd8">Three levels. A smaller copy is saved next to the original.</span></button><button type="button" role="tab" id="tab9" aria-controls="shotPanel" aria-selected="false" tabindex="-1" data-i="9"><b data-i18n="g9">Print</b><span data-i18n="gd9">Choose pages, copies and colour, and look at a preview first.</span></button></div>
+          <figure class="shot" id="shotPanel" role="tabpanel" aria-labelledby="tab0">
+            <button type="button" class="shot-b" id="shotOpen" data-i18n-aria="sh.zoom" aria-label="See the whole window"><img id="shotImg" src="assets/app/edit-light.webp" width="2160" height="1350" loading="lazy" alt=""></button>
+            <figcaption data-i18n="sh.cap">Real pictures of Inkly 1.1. Click to see the whole window.</figcaption>
+          </figure>
         </div>
-        <figure class="shot" id="shotPanel" role="tabpanel" aria-labelledby="tab0">
-          <button type="button" class="shot-b" id="shotOpen" data-i18n-aria="sh.zoom" aria-label="Open full size"><img id="shotImg" src="assets/app/edit-light.webp" width="2160" height="1350" loading="lazy" alt=""></button>
-          <figcaption id="shotCap"></figcaption>
-        </figure>
+        <div class="fmts">
+          <div><h3 data-i18n="fm.in">Opens</h3><p class="fmt-row" dir="ltr"><span class="fmt">PDF</span><span class="fmt">Word</span><span class="fmt">Excel</span><span class="fmt">CSV</span><span class="fmt">PowerPoint</span><span class="fmt">Images</span><span class="fmt">EPUB</span><span class="fmt">TXT</span><span class="fmt">Markdown</span><span class="fmt">HTML</span><span class="fmt">XPS</span></p></div>
+          <div><h3 data-i18n="fm.out">Exports</h3><p class="fmt-row" dir="ltr"><span class="fmt">PDF</span><span class="fmt">DOCX</span><span class="fmt">XLSX</span><span class="fmt">PPTX</span><span class="fmt">PNG</span><span class="fmt">JPG</span><span class="fmt">TIFF</span><span class="fmt">SVG</span><span class="fmt">HTML</span><span class="fmt">MD</span><span class="fmt">TXT</span><span class="fmt">EPUB</span></p></div>
+        </div>
       </div>
     </section>
     <dialog class="lightbox" id="lightbox">
@@ -242,41 +206,22 @@
       <img id="lbImg" src="data:," alt="">
     </dialog>
 
-    <!-- TOOLS -->
-    <section class="sec tools" id="tools">
-      <div class="wrap">
-        <div class="head"><h2 data-i18n="to.title">The rest of the toolbox</h2></div>
-        <dl class="tls">
-          <div class="tl"><dt><span data-i18n="t1.t">Move anything</span></dt><dd data-i18n="t1.d">Drag text, photos, shapes and signatures. Resize, recolour or delete them.</dd></div>
-          <div class="tl"><dt><span data-i18n="t2.t">Fill forms</span></dt><dd data-i18n="t2.d">Type in fields, tick boxes and pick dates. Tab jumps to the next one.</dd></div>
-          <div class="tl"><dt><span data-i18n="t3.t">Find and replace</span></dt><dd data-i18n="t3.d">Change a word across the whole document in one go.</dd></div>
-          <div class="tl"><dt><span data-i18n="t4.t">White-out and erase</span></dt><dd data-i18n="t4.d">Cover a detail or remove it, then undo as far back as you like.</dd></div>
-          <div class="tl"><dt><span data-i18n="t5.t">Sort pages</span></dt><dd data-i18n="t5.d">Rotate, duplicate, extract, merge and drag pages into order.</dd></div>
-          <div class="tl"><dt><span data-i18n="t6.t">Lock with a password</span></dt><dd data-i18n="t6.d">Protect a file before you send it.</dd></div>
-          <div class="tl"><dt><span data-i18n="t7.t">Shrink files</span></dt><dd data-i18n="t7.d">Compress a heavy PDF so it fits in an email.</dd></div>
-          <div class="tl"><dt><span data-i18n="t8.t">Print</span></dt><dd data-i18n="t8.d">Pick pages, copies and grey or colour, with a preview first.</dd></div>
-          <div class="tl"><dt><span data-i18n="t9.t">Light and dark</span></dt><dd data-i18n="t9.d">Switch the whole app with one click.</dd></div>
-          <div class="tl"><dt><span data-i18n="t10.t">Updates itself</span></dt><dd data-i18n="t10.d">Inkly tells you about a new version and installs it with one click.</dd></div>
-        </dl>
-        <div class="fmts">
-          <div><h3 data-i18n="fm.in">Opens</h3><p class="fmt-row" dir="ltr"><span class="fmt">PDF</span><span class="fmt">Word</span><span class="fmt">Excel</span><span class="fmt">CSV</span><span class="fmt">PowerPoint</span><span class="fmt">Images</span><span class="fmt">EPUB</span><span class="fmt">TXT</span><span class="fmt">Markdown</span><span class="fmt">HTML</span><span class="fmt">XPS</span></p></div>
-          <div><h3 data-i18n="fm.out">Exports</h3><p class="fmt-row" dir="ltr"><span class="fmt">PDF</span><span class="fmt">DOCX</span><span class="fmt">XLSX</span><span class="fmt">PPTX</span><span class="fmt">PNG</span><span class="fmt">JPG</span><span class="fmt">TIFF</span><span class="fmt">SVG</span><span class="fmt">HTML</span><span class="fmt">MD</span><span class="fmt">TXT</span><span class="fmt">EPUB</span></p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRIVACY -->
+    <!-- OFFLINE: pull the plug -->
     <section class="priv" id="privacy">
+      <svg class="cable" id="cable" aria-hidden="true"><path class="c0"/><path class="c1"/><path class="c2"/><g id="plugG"><rect class="p-boot" x="-64" y="-11" width="40" height="22" rx="7"/><path class="p-ribs" d="M-56-11v22M-48-11v22M-40-11v22"/><rect class="p-body" x="-28" y="-20" width="56" height="40" rx="5"/><rect class="p-clip" x="-18" y="-27" width="34" height="8" rx="3"/><path class="p-pins" d="M10-13h16M10-7.500h16M10-2h16M10 3.500h16M10 9h16"/><rect class="p-hit" x="-74" y="-44" width="124" height="88" rx="20"/></g></svg>
       <div class="wrap priv-in">
         <div>
-          <h2 data-i18n="pr.title">Unplug the internet.<br>It still works.</h2>
-          <p class="sub" data-i18n="pr.sub">Everything happens on your own PC. No uploads, no cloud, no account. Flip the switch to see what changes.</p>
-          <button type="button" class="plug" id="plug" role="switch" aria-checked="true"><span class="plug-k" aria-hidden="true"></span><span data-i18n="pr.net">Internet</span> <b id="plugState"></b></button>
+          <h2 data-i18n="pr.title">Pull the plug.<br>It keeps working.</h2>
+          <p class="sub" data-i18n="pr.sub">Every edit, scan and export happens on your own PC. No uploads, no cloud, no account.</p>
+          <ul class="jobs" id="jobs">
+            <li><span data-i18n="j0">Edit a page</span><b class="ok"></b></li><li><span data-i18n="j2">Read a scan with OCR</span><b class="ok"></b></li><li><span data-i18n="j3">Sign a contract</span><b class="ok"></b></li><li><span data-i18n="j4">Export to Word</span><b class="ok"></b></li>
+            <li class="net"><span data-i18n="j5">Check for a new version</span><b class="chk"></b></li>
+          </ul>
         </div>
-        <ul class="jobs" id="jobs">
-          <li><span data-i18n="j0">Edit a page</span><b class="ok"></b></li><li><span data-i18n="j1">Write in Arabic</span><b class="ok"></b></li><li><span data-i18n="j2">Read a scan with OCR</span><b class="ok"></b></li><li><span data-i18n="j3">Sign a contract</span><b class="ok"></b></li><li><span data-i18n="j4">Export to Word</span><b class="ok"></b></li>
-          <li class="net"><span data-i18n="j5">Check for a new version</span><b class="chk"></b></li>
-        </ul>
+        <div class="socket-side">
+          <div class="socket" id="socket"><i class="led"></i><span class="hole"><i></i></span></div>
+          <button type="button" class="plug" id="plug" role="switch" aria-checked="true"><span data-i18n="pr.net">Internet</span> <b id="plugState"></b></button>
+        </div>
       </div>
     </section>
 
@@ -290,7 +235,7 @@
             <li><h3 data-i18n="i2.t">Double-click it</h3><p data-i18n="i2.d">It opens straight away. Keep it on the desktop or on a USB stick.</p></li>
             <li><h3 data-i18n="i3.t">If Windows asks, say yes once</h3><p data-i18n="i3.d">Inkly is new, so SmartScreen may stop it the first time. Click <b>More info</b>, then <b>Run anyway</b>.</p></li>
           </ol>
-          <a class="btn btn-solid js-download" href="#install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="cta.download">Download for Windows</span></a>
+          <a class="btn btn-blue js-download" href="#install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="cta.download">Download for Windows</span></a>
           <p class="note js-download-soon" hidden data-i18n="dl.soon">The download link is coming soon.</p>
         </div>
         <figure class="ss-fig">
@@ -306,7 +251,7 @@
       </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- FAQ, DONATE -->
     <section class="sec faq" id="faq">
       <div class="wrap faq-in">
         <h2 data-i18n="faq.title">Questions</h2>
@@ -321,14 +266,12 @@
         </div>
       </div>
     </section>
-
-    <!-- DONATE -->
     <section class="donate" id="donate">
       <div class="wrap don-in">
-        <h2 data-i18n="don.title">Useful? Buy it some ink.</h2>
+        <h2 data-i18n="don.title">Free for everyone.<br>Paid for by a few.</h2>
         <div>
           <p data-i18n="don.sub">Inkly has no ads and nothing to sell you. Donations pay for the time it takes to build.</p>
-          <a class="btn btn-solid js-donate" href="#donate"><span data-i18n="don.btn">Support Inkly</span></a>
+          <a class="btn btn-line js-donate" href="#donate"><span data-i18n="don.btn">Support Inkly</span></a>
           <p class="note js-donate-soon" hidden data-i18n="don.soon">The donation link is coming soon. Thank you for wanting to help.</p>
           <p class="note js-donate-fine" hidden data-i18n="don.fine">Secure payment by Stripe. Choose any amount.</p>
         </div>
@@ -336,26 +279,26 @@
     </section>
   </main>
 
-  <footer class="foot">
-    <canvas class="ink" id="footInk" aria-hidden="true"></canvas>
+  <footer class="foot" id="foot">
     <div class="foot-in">
-      <p class="foot-word" aria-hidden="true" dir="ltr">Inkly</p>
-      <div class="foot-row">
-        <p data-i18n="foot.tag">A free PDF editor for Windows, in English and Arabic.</p>
-        <nav aria-label="Footer">
-          <a href="#faq" data-i18n="nav.faq">Questions</a>
-          <a href="#donate" class="js-donate-plain" data-i18n="foot.donate">Donate</a>
-          <a href="https://github.com/KillByt3/inkly/releases" data-i18n="foot.rel">All versions</a>
-          <a href="#" class="js-contact" hidden data-i18n="foot.contact">Contact</a>
-        </nav>
-        <p>© <span id="year"></span> Inkly</p>
-      </div>
+      <h2 data-i18n="foot.title">Open your<br>first PDF.</h2>
+      <a class="btn btn-blue js-download" href="#install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="cta.download">Download for Windows</span></a>
     </div>
-    <div class="foot-cta"><a class="btn btn-paper js-download" href="#install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="cta.download">Download for Windows</span></a></div>
+    <div class="foot-row">
+      <p>© <span id="year"></span> Inkly</p>
+      <nav aria-label="Footer">
+        <a href="#faq" data-i18n="nav.faq">Questions</a>
+        <a href="#donate" class="js-donate-plain" data-i18n="foot.donate">Donate</a>
+        <a href="https://github.com/KillByt3/inkly/releases" data-i18n="foot.rel">All versions</a>
+        <a href="#" class="js-contact" hidden data-i18n="foot.contact">Contact</a>
+      </nav>
+    </div>
   </footer>
 
-  <script src="ink.js"></script>
+  <script src="papers.js"></script>
+  <script src="studio.js"></script>
   <script src="demo.js"></script>
+  <script src="scenes.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

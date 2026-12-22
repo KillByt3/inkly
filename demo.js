@@ -245,7 +245,7 @@
       var w = 34, h = 7.6;
       var s = makeObj("sign", "sig", clamp(p.x - w / 2, 0, 100 - w), clamp(p.y - h / 2, 0, 100 - h), w, h);
       s.innerHTML = SIGNATURE;
-      s.style.color = "#2a16d9";
+      s.style.color = "#1d2ff2";
       setTool("select");
       select(s);
       push();
