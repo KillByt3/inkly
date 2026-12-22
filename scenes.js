@@ -1,7 +1,6 @@
 /* Inkly website: what the paper does.
- * film:  sheets float over the headline, then one of them lands in the live editor
- * story: one scanned invoice is read, corrected, signed and turned into 12 formats
- * foot:  a pile of pages lands on the last screen */
+ * film:  one sheet floats in the ink beside the headline, then lands in the live editor
+ * story: one scanned invoice is read, corrected, signed and turned into 12 formats */
 (function () {
   "use strict";
   var root = document.documentElement, P = window.Papers, S = window.Studio, PI = Math.PI;
@@ -16,7 +15,7 @@
 
   var st = null, canvas = null, W = 0, H = 0, now = 0, last = 0, started = 0, rtl = false, dark = false, dprMax = Math.min(devicePixelRatio || 1, 2);
   var mouse = { x: 0, y: 0, vx: 0, vy: 0, sx: 0, sy: 0, at: 0 }, grab = null, active = null;
-  var film = $("film"), filmStage = $("filmStage"), hero = $("top"), demo = $("demoBox"), page = $("demoPage"), story = $("story"), storyStage = $("storyStage"), foot = $("foot");
+  var film = $("film"), filmStage = $("filmStage"), hero = $("top"), demo = $("demoBox"), page = $("demoPage"), story = $("story"), storyStage = $("storyStage"), heroIn = hero.querySelector(".hero-in"), heroCta = hero.querySelector(".hero-cta");
 
   function light(k) {
     k = k === undefined ? 1 : k; /* 0: lights off, 1: studio */
@@ -26,30 +25,16 @@
   function wall(k) { return dark ? { r: 0, g: 0, b: .01, a: .62 * k } : { r: .05, g: .07, b: .15, a: .36 * k }; }
 
   /* ------------------------------------------------------------- the first screen */
-  /* x, y: where it floats (part of the screen). w: width. e: which way it leaves. */
-  var WIDE = {
-    main: { x: .715, y: .5, z: 270, w: .44, rx: .2, ry: -.4, rz: .15, curl: .95, wave: -.34, dir: .42 },
-    poster: { x: .945, y: .37, z: 70, w: .36, rx: -.08, ry: .4, rz: -.16, curl: -.95, wave: .25, dir: .85 },
-    arabic: { x: .565, y: .925, z: 250, w: .28, rx: .42, ry: .34, rz: -.32, curl: 1.0, wave: -.25, dir: 1.2 },
-    chart: { x: .55, ar: .595, y: .285, z: 105, w: .2, rx: -.3, ry: -.42, rz: .42, curl: 1.15, wave: .15, dir: .5 },
-    form: { x: .95, y: .86, z: 330, w: .3, rx: .3, ry: .46, rz: .3, curl: -.95, wave: .3, dir: .2 },
-    plan: { x: .79, y: 1.0, z: 110, w: .27, rx: .35, ry: .1, rz: -.12, curl: .9, wave: .1, dir: 1.3 }
-  };
-  /* On phones the pages fill the gap between the headline and the text: y and w are parts of that gap. */
-  var TALL = {
-    main: { x: .55, y: .51, z: 110, w: .56, rx: .14, ry: -.36, rz: .14, curl: .7, wave: -.26, dir: .35 },
-    poster: { x: 1.0, y: .34, z: 30, w: .5, rx: -.1, ry: .4, rz: -.2, curl: -.7, wave: .2, dir: .9 },
-    arabic: { x: .03, y: .69, z: 110, w: .34, rx: .4, ry: .35, rz: -.3, curl: .8, wave: -.2, dir: 1.2 },
-    form: { x: 1.02, y: .73, z: 130, w: .32, rx: .3, ry: .45, rz: .3, curl: -.75, wave: .25, dir: .2 },
-    chart: { x: .16, y: .3, z: 20, w: .34, rx: -.3, ry: -.35, rz: .32, curl: .8, wave: .1, dir: .5 }
-  };
-  var ORDER = ["main", "poster", "arabic", "chart", "form", "plan", "contract", "photo"], heroSheets = {}, F = null, filmP = 0, landed = null;
+  /* The sheet fills the space the headline leaves free. x and w are parts of that space, y is a part of its height. */
+  var WIDE = { x: .535, y: .47, z: 170, w: .69, rx: .2, ry: -.4, rz: .13, curl: .95, wave: -.34, dir: .42 };
+  var TALL = { x: .54, y: .52, z: 90, w: .64, rx: .14, ry: -.36, rz: .12, curl: .7, wave: -.26, dir: .35 };
+  var main = null, F = null, landed = null, free = 0, splashed = false, was = null;
 
   function measureFilm() {
     var r = filmStage.getBoundingClientRect(), t = demo.style.transform; demo.style.transform = "none";
     var p = page.getBoundingClientRect(), d = demo.getBoundingClientRect(); demo.style.transform = t;
-    var h = hero.querySelector("h1").getBoundingClientRect(), l = hero.querySelector(".lead").getBoundingClientRect(), o = hero.getBoundingClientRect().top;
-    F = { gap: h.bottom - o, room: Math.max(120, l.top - h.bottom), x: p.left - r.left + p.width / 2, y: p.top - r.top + p.height / 2, w: p.width, h: p.height, top: d.top - r.top };
+    var h = hero.querySelector("h1").getBoundingClientRect(), l = hero.querySelector(".lead").getBoundingClientRect(), o = heroIn.getBoundingClientRect().top, b = hero.querySelector(".edit").getBoundingClientRect();
+    F = { free: rtl ? b.left - r.left : r.right - b.right, gap: h.bottom - o, room: Math.max(120, l.top - h.bottom), x: p.left - r.left + p.width / 2, y: p.top - r.top + p.height / 2, w: p.width, h: p.height, top: d.top - r.top };
   }
   function filmProgress() { if (still) return 0; var r = film.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - filmStage.offsetHeight), 0, 1); }
 
@@ -70,40 +55,44 @@
   }
 
   function drawFilm(p, t, dt) {
-    var tall = W < 760 || W / H < .8, L = tall ? TALL : WIDE, unit = tall ? Math.min(F.room, W * .95) : Math.min(W * .62, H), m = rtl ? -1 : 1, list = [];
-    var go = ease(ramp(p, .1, .74)), flat = ramp(p, .66, .82), base = L.main;
-    demo.style.transform = "translate3d(0," + ((1 - ease(ramp(p, .08, .7))) * (H - F.top + 60)).toFixed(1) + "px,0)";
-    var up = ramp(p, 0, .55); hero.style.transform = up ? "translate3d(0," + (-up * H * .95).toFixed(1) + "px,0)" : "none"; hero.style.visibility = up >= 1 ? "hidden" : "";
-    var home = still || p >= .86; if (home !== landed) { landed = home; page.classList.toggle("away", !home); if (!home && heroSheets.main) repaintMain(); }
-    var demoY = (1 - ease(ramp(p, .08, .7))) * (H - F.top + 60);
+    var tall = W < 760 || W / H < .8, a = tall ? TALL : WIDE, m = rtl ? -1 : 1, s = main, f = still ? 0 : 1;
+    var go = ease(ramp(p, .1, .74)), live = 1 - go, up = ramp(p, 0, .5), demoY = (1 - ease(ramp(p, .08, .7))) * (H - F.top + 60);
+    demo.style.transform = "translate3d(0," + demoY.toFixed(1) + "px,0)";
+    /* the words leave, the ink stays where it is and soaks away */
+    heroIn.style.transform = heroCta.style.transform = up ? "translate3d(0," + (-up * H * .98).toFixed(1) + "px,0)" : ""; hero.style.visibility = p >= .8 ? "hidden" : "";
+    var ink = window.HeroInk; if (ink) ink.drain(ease(ramp(p, .1, .62)));
+    var home = still || p >= .86; if (home !== landed) { landed = home; page.classList.toggle("away", !home); if (!home && s) repaintMain(); }
+    if (!s) return;
 
-    ORDER.forEach(function (n, i) {
-      var a = L[n], s = heroSheets[n]; if (!a || !s) return;
-      var o = still ? { x: 0, y: 0, z: 0, r: 0, t: 0, u: 0 } : spring(s, dt), q = still ? 1 : out(ramp(t, .1 + i * .085, 1.9 + i * .085)), d = 1 - q, f = still ? 0 : 1, live = n === "main" ? 1 - go : 1;
-      s.on = true; s.alpha = 1; s.flat = 0;
-      s.w = a.w * unit; s.h = s.w * s.ratio;
-      s.x = (rtl ? 1 - (a.ar || a.x) : a.x) * W + Math.sin(t * .37 + i * 1.9) * 9 * f * live; s.y = (tall ? F.gap + a.y * F.room : a.y * H) + Math.sin(t * .51 + i * 2.3) * (tall ? 6 : 13) * f * live; s.z = a.z + Math.sin(t * .43 + i) * 14 * f * live;
-      s.x += -mouse.sx * a.z * .055 * live + o.x * live; s.y += -mouse.sy * a.z * .045 * live + o.y * live; s.z += o.z * live;
-      s.rx = a.rx + (Math.sin(t * .47 + i * 1.3) * .055 * f + mouse.sy * .07 + o.u) * live; s.ry = (a.ry) * m + (Math.sin(t * .39 + i * 2.1) * .07 * f - mouse.sx * .09 + o.t) * live; s.rz = a.rz * m + (Math.sin(t * .29 + i * .7) * .03 * f + o.r) * live;
-      s.curl = a.curl * m + (Math.sin(t * .66 + i * 1.7) * .13 * f + clamp(o.t, -.6, .6) * .8) * live; s.wave = a.wave * m; s.dir = m > 0 ? a.dir : PI - a.dir; if (m < 0) s.curl = -s.curl; s.flut = (.035 + d * .22) * f * live; s.phase = t * 1.7 + i;
-      if (d > .0005) { /* thrown in from above */
-        s.x += d * W * (.42 + .09 * (i % 3)) * m; s.y -= d * H * (1.0 + .12 * (i % 4)); s.z += d * (620 + i * 40);
-        s.rx -= d * (1.5 + i * .2); s.ry += d * (i % 2 ? 1.9 : -1.6); s.rz += d * (i % 2 ? -2.2 : 2.5); s.curl += d * .9;
-      }
-      if (n === "main") { /* and down onto the editor */
-        s.x = mix(s.x, F.x, go); s.y = mix(s.y, F.y + demoY, go) - Math.sin(go * PI) * H * .05; s.z = mix(s.z, 0, go) + Math.sin(go * PI) * 150;
-        s.w = mix(s.w, F.w, go); s.h = s.w * s.ratio; var r = 1 - go; s.rx = s.rx * r - Math.sin(go * PI) * .38; s.ry = s.ry * r + Math.sin(go * PI) * .22 * m; s.rz *= r; s.curl = s.curl * r + Math.sin(go * PI) * .5; s.wave *= r;
-        s.flat = flat; if (p >= .86) { s.alpha = 1 - ramp(p, .86, .93); if (s.alpha <= 0) s.on = false; }
-      } else {
-        var e = ramp(p, .015 * i, .5 + .02 * i); e = e * e;
-        if (e) { var dx = (a.x - base.x) || .1, dy = (a.y - base.y) || .1, l = Math.hypot(dx, dy); s.x += dx / l * m * e * W * .75; s.y += dy / l * e * H * .9 - e * H * .3; s.z += e * 420; s.rx += e * 1.1 * dy / l; s.rz += e * 1.2 * m * (i % 2 ? 1 : -1); if (e >= .98) s.on = false; }
-      }
-      s.p = [s.x, s.y]; list.push(s);
-    });
-    var a = heroSheets.main && heroSheets.main.on !== false ? (p >= .86 ? 1 - ramp(p, .86, .93) : 1) : 0;
-    st.render({ sheets: list, light: light(), wall: wall(list.some(function (s) { return s.on; }) ? Math.max(a, .0) : 0) });
+    var room = clamp(F.free, H * .36, W * .5); free = free && !still ? free + (room - free) * (1 - Math.exp(-dt * 7)) : room;
+    var o = still ? { x: 0, y: 0, z: 0, r: 0, t: 0, u: 0 } : spring(s, dt), d = still ? 0 : 1 - out(ramp(t, .35, 2.1));
+    s.on = true; s.alpha = 1; s.w = tall ? a.w * Math.min(F.room, W * .95) : Math.min(a.w * free, H * .5); s.h = s.w * s.ratio;
+    s.x = (tall ? a.x * W : W - a.x * free); if (rtl) s.x = W - s.x; s.y = tall ? F.gap + a.y * F.room : a.y * H; s.z = a.z;
+    s.x += (Math.sin(t * .37) * 9 * f - mouse.sx * a.z * .07 + o.x) * live; s.y += (Math.sin(t * .51) * (tall ? 6 : 13) * f - mouse.sy * a.z * .06 + o.y) * live; s.z += (Math.sin(t * .43) * 14 * f + o.z) * live;
+    s.rx = a.rx + (Math.sin(t * .47) * .055 * f + mouse.sy * .07 + o.u) * live; s.ry = a.ry * m + (Math.sin(t * .39) * .07 * f - mouse.sx * .09 + o.t) * live; s.rz = a.rz * m + (Math.sin(t * .29) * .03 * f + o.r) * live;
+    s.curl = a.curl * m + (Math.sin(t * .66) * .13 * f + clamp(o.t, -.6, .6) * .8) * live; s.wave = a.wave * m; s.dir = m > 0 ? a.dir : PI - a.dir; if (m < 0) s.curl = -s.curl; s.flut = (.035 + d * .22) * f * live; s.phase = t * 1.7;
+    if (d > .0005) { /* thrown in from above */
+      s.x += d * W * .42 * m; s.y -= d * H; s.z += d * 620; s.rx -= d * 1.5; s.ry -= d * 1.6; s.rz += d * 2.5; s.curl += d * .9;
+    }
+    /* and down onto the editor */
+    var arc = Math.sin(go * PI); s.x = mix(s.x, F.x, go); s.y = mix(s.y, F.y + demoY, go) - arc * H * .05; s.z = mix(s.z, 0, go) + arc * 150;
+    s.w = mix(s.w, F.w, go); s.h = s.w * s.ratio; s.rx = s.rx * live - arc * .38; s.ry = s.ry * live + arc * .22 * m; s.rz *= live; s.curl = s.curl * live + arc * .5; s.wave *= live;
+    s.flat = ramp(p, .66, .82); if (p >= .86) { s.alpha = 1 - ramp(p, .86, .93); if (s.alpha <= 0) s.on = false; }
+    s.p = [s.x, s.y];
+    if (ink && !still) wade(ink, s, t, p);
+    st.render({ sheets: [s], light: light(), wall: wall(s.alpha) });
   }
-  function repaintMain() { var c = P.demo(page, 1100), s = heroSheets.main; s.tex = st.page(c, s.tex); s.ratio = c.height / c.width; }
+  /* The sheet moves the ink: a splash when it arrives, a wake when it is carried or flies off. */
+  function wade(ink, s, t, p) {
+    var x = s.x / W, y = s.y / H, rx = s.w * .5 / W, ry = s.h * .5 / H, i;
+    if (!splashed && t > 1.05) { splashed = true; if (p < .1) for (i = 0; i < 12; i++) { var g = i / 12 * 2 * PI, u = Math.cos(g), v = Math.sin(g); ink.stir(x + u * rx * .8, y + v * ry * .8, u * 420, v * 420, .34, .0016); } }
+    if (was && splashed) {
+      var dx = clamp((x - was[0]) * 5200, -420, 420), dy = clamp((y - was[1]) * 5200, -420, 420), n = Math.hypot(dx, dy);
+      if (n > 6) for (i = -1; i <= 1; i++) ink.stir(x + i * rx * .7, y - (dy > 0 ? ry * .7 : -ry * .7), dx, dy, p > .04 ? Math.min(.16, n * .0006) : Math.min(.06, n * .0003), .0022);
+    }
+    was = [x, y];
+  }
+  function repaintMain() { var c = P.demo(page, 1100), s = main; if (!s) return; s.tex = st.page(c, s.tex); s.ratio = c.height / c.width; }
 
   /* ------------------------------------------------------------- the scroll story */
   var inv = null, fm = [], TW = 1448, scratch = document.createElement("canvas"), keys = {}, pills = [].slice.call(document.querySelectorAll("#stFmts .fmt")), steps = [].slice.call(story.querySelectorAll(".st")), sM = 0;
@@ -185,29 +174,14 @@
     inv.tex = inv.t0;
   }
 
-  /* ------------------------------------------------------------- the last screen */
-  var PILE = [["photo", .94, .2, .3, .2], ["plan", .6, .86, .28, -.42], ["contract", .83, .98, .3, .34], ["chart", .985, .72, .3, -.24], ["form", .7, .42, .27, .5], ["arabic", .88, .5, .32, -.16], ["poster", .73, .72, .33, .12]];
-  var PILE_T = [["plan", .06, .7, .36, -.3], ["contract", .97, .7, .38, .3], ["form", .46, .7, .36, .2], ["arabic", .24, .65, .37, -.17], ["poster", .72, .65, .4, .13]], footT = 0;
-  function drawFoot(t, dt, seen) {
-    if (seen) footT += dt; var tall = W < 760, L = tall ? PILE_T : PILE, unit = tall ? Math.min(W, H * .62) : Math.min(W * .62, H), m = rtl ? -1 : 1, list = [];
-    L.forEach(function (a, i) {
-      var h = heroSheets[a[0]]; if (!h) return; var s = h.f || (h.f = { tex: h.tex, ratio: h.ratio }), q = still ? 1 : out(ramp(footT, .12 + i * .2, 1.5 + i * .2)), d = 1 - q, o = still ? { x: 0, y: 0, z: 0, r: 0, t: 0, u: 0 } : spring(s, dt);
-      s.tex = h.tex; s.w = a[3] * unit; s.h = s.w * s.ratio; s.on = q > 0 || still;
-      s.x = (rtl ? 1 - a[1] : a[1]) * W + d * W * .3 * m * (i % 2 ? 1 : -.4) + o.x; s.y = a[2] * H - d * H * .5 + o.y; s.z = 12 + i * 24 + d * 760 + Math.abs(o.z);
-      s.rx = -d * 1.3 + o.u * .5; s.ry = d * (i % 2 ? 1 : -1.2) + o.t * .5; s.rz = a[4] * m + d * (i % 2 ? 1.4 : -1.6) + o.r; s.curl = .13 + d * .9 + Math.abs(o.t) * .6; s.wave = .02; s.dir = .3 + i * .5; s.flut = d * .2; s.phase = t * 2 + i;
-      s.p = [s.x, s.y]; list.push(s);
-    });
-    st.render({ sheets: list, light: light(), wall: wall(1) });
-  }
-
   /* ------------------------------------------------------------- running it */
-  var stages = [[film, filmStage], [story, storyStage], [foot, foot]], prog = { film: 0, story: 0 }, ready = false, frozen = false;
+  var prog = { film: 0, story: 0 }, ready = false, frozen = false;
   function inView(el, pad) { var r = el.getBoundingClientRect(); return r.bottom > -(pad || 0) && r.top < innerHeight + (pad || 0); }
   function use(stage) {
     if (active === stage) return; active = stage; if (canvas.parentNode !== stage) stage.insertBefore(canvas, stage.firstChild); size(true);
   }
   function size(force) {
-    var w = active ? active.clientWidth : innerWidth, h = active === foot ? foot.offsetHeight : active && active === filmStage ? Math.min(innerHeight, filmStage.offsetHeight) : innerHeight, r = ratio();
+    var w = active ? active.clientWidth : innerWidth, h = active && active === filmStage ? Math.min(innerHeight, filmStage.offsetHeight) : innerHeight, r = ratio();
     if (!force && w === W && h === H) return; W = w; H = h; st.resize(W, H, r);
   }
   function measure() { if (!st) return; size(true); measureFilm(); }
@@ -238,7 +212,6 @@
     prog.film += (filmProgress() - prog.film) * k; prog.story += (storyProgress() - prog.story) * k;
     if (inView(story) && !(inView(film) && prog.film < .93)) { use(storyStage); drawStory(prog.story, now); }
     else if (inView(film)) { use(filmStage); drawFilm(prog.film, now, dt); }
-    else if (inView(foot)) { use(foot); drawFoot(now, dt, inView(foot, -foot.offsetHeight * .35)); }
     mouse.vx *= Math.exp(-dt * 9); mouse.vy *= Math.exp(-dt * 9);
   }
 
@@ -253,8 +226,7 @@
   }, { passive: true });
   function pick(e, p) {
     if (e.target.closest && e.target.closest("a,button,input,textarea,.demo-box,[contenteditable]")) return null;
-    var L = active === foot ? PILE.concat(PILE_T).map(function (a) { return heroSheets[a[0]] && heroSheets[a[0]].f; }) : prog.film < .06 ? ORDER.map(function (n) { return heroSheets[n]; }) : [];
-    return st.hit(L.filter(Boolean), p[0], p[1]);
+    return prog.film < .06 && main ? st.hit([main], p[0], p[1]) : null;
   }
   addEventListener("pointerdown", function (e) {
     if (e.pointerType === "touch" || e.button || still || !active || active === storyStage) return;
@@ -265,12 +237,8 @@
 
   /* ------------------------------------------------------------- start */
   function build() {
-    var wide = innerWidth >= 760, tw = wide ? 860 : 560;
-    var img = new Image(); img.onload = function () { if (heroSheets.photo) heroSheets.photo.tex = st.page(P.sheet(tw, P.H, P.hero.photo(img)), heroSheets.photo.tex); repaintMain(); }; img.src = "assets/bay.webp";
-    ORDER.forEach(function (n) {
-      if (n === "main") { var c = P.demo(page, wide ? 1100 : 760); heroSheets.main = { tex: st.page(c, heroSheets.main && heroSheets.main.tex), ratio: c.height / c.width, gloss: .05 }; }
-      else heroSheets[n] = { tex: st.page(P.sheet(tw, P.H, n === "photo" ? P.hero.photo(null) : P.hero[n])), ratio: P.H / 1000, gloss: n === "poster" || n === "photo" ? .35 : .08 };
-    });
+    var img = page.querySelector(".img img"); if (img && !img.complete) img.addEventListener("load", repaintMain, { once: true });
+    var c = P.demo(page, innerWidth >= 760 ? 1100 : 760); main = { tex: st.page(c), ratio: c.height / c.width, gloss: .05 };
   }
   var warmed = false;
   function warm() { /* the story's pages are drawn just before they are needed */
@@ -280,9 +248,9 @@
   function start() {
     try { canvas = document.createElement("canvas"); canvas.className = "studio"; canvas.setAttribute("aria-hidden", "true"); st = new S(canvas); }
     catch (e) { root.classList.add("flatland"); root.classList.remove("threed"); page.classList.remove("away"); return; }
-    root.classList.add("threed"); theme(); st.onrestore = function () { heroSheets = {}; fm = []; inv = null; warmed = false; build(); warm(); };
+    root.classList.add("threed"); theme(); st.onrestore = function () { main = null; fm = []; inv = null; warmed = false; build(); warm(); };
     active = filmStage; filmStage.insertBefore(canvas, filmStage.firstChild); measure(); prog.film = filmProgress(); prog.story = storyProgress();
-    Promise.all([document.fonts.load('700 40px "Mona Sans"'), document.fonts.load('800 expanded 40px "Mona Sans"'), document.fonts.load("700 40px Alexandria", "حبر")]).catch(function () {}).then(function () {
+    Promise.all([document.fonts.load('700 40px Bricolage'), document.fonts.load("700 40px Alexandria", "حبر")]).catch(function () {}).then(function () {
       build(); measureFilm(); ready = true;
       if (!still && "IntersectionObserver" in window) new IntersectionObserver(function (en, ob) { if (en[0].isIntersecting) { ob.disconnect(); warm(); } }, { rootMargin: "160% 0px" }).observe(story); else warm();
       setTimeout(warm, 3500);
@@ -292,7 +260,7 @@
   }
   function theme() { rtl = root.dir === "rtl"; dark = root.getAttribute("data-theme") === "dark"; }
 
-  window.Scenes = { start: start, refresh: function () { theme(); if (st) requestAnimationFrame(measure); }, repaint: function () { if (st && heroSheets.main) repaintMain(); },
+  window.Scenes = { start: start, refresh: function () { theme(); if (st) requestAnimationFrame(measure); }, headline: function () { if (F) measureFilm(); }, repaint: function () { if (st) repaintMain(); },
     /* for testing: draw one exact moment */
-    at: function (t, dt) { frozen = true; now = t; prog.film = filmProgress(); prog.story = storyProgress(); footT = Math.max(footT, dt ? 9 : 0); step(.0001); }, play: function () { frozen = false; }, still: still };
+    at: function (t) { frozen = true; now = t; prog.film = filmProgress(); prog.story = storyProgress(); step(.0001); free = 0; step(.0001); }, play: function () { frozen = false; }, still: still };
 })();

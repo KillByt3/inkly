@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inkly | Free PDF editor for Windows, Arabic &amp; English</title>
   <meta name="description" content="Inkly is a free PDF editor for Windows. Click a line to change it, type Arabic right-to-left, sign, read scans with OCR and export to 12 formats. Your files stay on your PC.">
-  <meta name="theme-color" content="#e6e8eb">
-  <meta property="og:title" content="Inkly: edit the PDF itself. Free, for Windows.">
+  <meta name="theme-color" content="#eef0f6">
+  <meta property="og:title" content="Inkly: rewrite any PDF. Free, for Windows.">
   <meta property="og:description" content="Click a line and change it, in English or Arabic. Sign, OCR and export to 12 formats. Your files stay on your PC.">
   <link rel="canonical" href="https://killbyt3.github.io/inkly/">
   <meta property="og:url" content="https://killbyt3.github.io/inkly/">
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/favicon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="preload" href="assets/fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script>
     // Apply the saved theme and language before the first paint.
@@ -62,17 +62,28 @@
     <section class="film" id="film">
       <div class="film-stage" id="filmStage">
         <div class="hero" id="top">
-          <h1><span data-i18n="hero.t1">Edit the</span><br><span data-i18n="hero.t2">PDF itself.</span></h1>
-          <p class="lead" data-i18n="hero.lead">Click any line on the page and change it, in English or Arabic. Inkly is a free PDF editor for Windows.</p>
-          <div class="cta">
-            <a class="btn btn-blue js-download" href="#install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="cta.download">Download for Windows</span></a>
-            <a class="btn btn-line" href="#try" data-i18n="cta.try">Try it here</a>
+      <canvas class="ink" id="heroInk" aria-hidden="true"></canvas>
+      <div class="hero-in">
+        <h1>
+          <span class="l1" data-i18n="hero.t1">Rewrite</span>
+          <span class="edit" id="heroEdit"><span class="edit-t" id="heroText" data-i18n="hero.t2">any PDF.</span><i class="hd a"></i><i class="hd b"></i><i class="hd c"></i><i class="hd d"></i><em class="edit-tip" id="heroTip" data-i18n="hero.tip">Click to edit this headline</em></span>
+        </h1>
+        <div class="hero-foot">
+          <p class="lead" data-i18n="hero.lead">Inkly is a free PDF editor for Windows. Click a line and change it, in English or Arabic. Sign it, read scans with OCR, export to 12 formats.</p>
+          <div class="hero-meta">
+            <p data-i18n="hero.free">Free. No account, no watermark.</p>
+            <p class="js-size"></p>
           </div>
-          <p class="meta js-size"></p>
+        </div>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-hi js-download" href="#install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="cta.download">Download for Windows</span></a>
+        <a class="btn btn-solid" href="#try" data-i18n="cta.try">Try it on this page</a>
+      </div>
         </div>
         <div class="demo-box" id="demoBox">
           <div class="demo-head" id="try">
-            <h2 data-i18n="try.title">This one works. Click a line.</h2>
+            <h2 data-i18n="try.title">This one works. <mark>Click a line.</mark></h2>
             <p data-i18n="try.sub">Change the text, move the photo, sign it, or run OCR on the receipt.</p>
           </div>
           <div class="demo" id="demo" dir="ltr">
@@ -120,7 +131,7 @@
                   <select id="dpFont" aria-label="Font"><option value="" data-i18n="d.fontOrig">Original font</option><option value="serif">Serif</option><option value="mono">Mono</option></select>
                   <select id="dpSize" aria-label="Size"><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option><option>32</option></select>
                   <button type="button" id="dpBold" class="dp-bold" aria-pressed="false" aria-label="Bold">B</button>
-                  <span class="dp-colors" id="dpColors"><button type="button" data-c="#14142b" style="background:#14142b" aria-label="Black"></button><button type="button" data-c="#1d2ff2" style="background:#1d2ff2" aria-label="Ink"></button><button type="button" data-c="#d92f2f" style="background:#d92f2f" aria-label="Red"></button><button type="button" data-c="#0a7d4f" style="background:#0a7d4f" aria-label="Green"></button></span>
+                  <span class="dp-colors" id="dpColors"><button type="button" data-c="#14142b" style="background:#14142b" aria-label="Black"></button><button type="button" data-c="#2a16d9" style="background:#2a16d9" aria-label="Ink"></button><button type="button" data-c="#d92f2f" style="background:#d92f2f" aria-label="Red"></button><button type="button" data-c="#0a7d4f" style="background:#0a7d4f" aria-label="Green"></button></span>
                 </div>
                 <div class="dp-actions">
                   <button type="button" class="dp-del" data-act="pop-delete" data-i18n="d.delete">Delete</button><span class="demo-spacer"></span>
@@ -135,7 +146,7 @@
               <p id="demoHint"></p>
               <div class="ds-sel" id="demoSel" hidden>
                 <div class="ds-selname"><span data-i18n="d.selected">Selected</span>: <span id="demoSelName"></span></div>
-                <div class="ds-swatches" id="demoSwatches"><button type="button" data-c="#14142b" style="background:#14142b" aria-label="Black"></button><button type="button" data-c="#1d2ff2" style="background:#1d2ff2" aria-label="Ink"></button><button type="button" data-c="#e5484d" style="background:#e5484d" aria-label="Red"></button><button type="button" data-c="#12a150" style="background:#12a150" aria-label="Green"></button><button type="button" data-c="#f5b400" style="background:#f5b400" aria-label="Yellow"></button></div>
+                <div class="ds-swatches" id="demoSwatches"><button type="button" data-c="#14142b" style="background:#14142b" aria-label="Black"></button><button type="button" data-c="#2a16d9" style="background:#2a16d9" aria-label="Ink"></button><button type="button" data-c="#e5484d" style="background:#e5484d" aria-label="Red"></button><button type="button" data-c="#12a150" style="background:#12a150" aria-label="Green"></button><button type="button" data-c="#f5b400" style="background:#f5b400" aria-label="Yellow"></button></div>
                 <button type="button" class="ds-del" data-act="delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg><span data-i18n="d.delete">Delete</span></button>
               </div>
               <div class="ds-btns">
@@ -211,7 +222,7 @@
       <svg class="cable" id="cable" aria-hidden="true"><path class="c0"/><path class="c1"/><path class="c2"/><g id="plugG"><rect class="p-boot" x="-64" y="-11" width="40" height="22" rx="7"/><path class="p-ribs" d="M-56-11v22M-48-11v22M-40-11v22"/><rect class="p-body" x="-28" y="-20" width="56" height="40" rx="5"/><rect class="p-clip" x="-18" y="-27" width="34" height="8" rx="3"/><path class="p-pins" d="M10-13h16M10-7.500h16M10-2h16M10 3.500h16M10 9h16"/><rect class="p-hit" x="-74" y="-44" width="124" height="88" rx="20"/></g></svg>
       <div class="wrap priv-in">
         <div>
-          <h2 data-i18n="pr.title">Pull the plug.<br>It keeps working.</h2>
+          <h2 data-i18n="pr.title">Pull the plug.<br><mark>It keeps working.</mark></h2>
           <p class="sub" data-i18n="pr.sub">Every edit, scan and export happens on your own PC. No uploads, no cloud, no account.</p>
           <ul class="jobs" id="jobs">
             <li><span data-i18n="j0">Edit a page</span><b class="ok"></b></li><li><span data-i18n="j2">Read a scan with OCR</span><b class="ok"></b></li><li><span data-i18n="j3">Sign a contract</span><b class="ok"></b></li><li><span data-i18n="j4">Export to Word</span><b class="ok"></b></li>
@@ -229,13 +240,13 @@
     <section class="sec install" id="install">
       <div class="wrap ins">
         <div>
-          <h2 data-i18n="in.title">One file. No installer.</h2>
+          <h2 data-i18n="in.title">One file.<br><mark>No installer.</mark></h2>
           <ol class="ins-steps">
             <li><h3 data-i18n="i1.t">Download it</h3><p data-i18n="i1.d">Save <b>Inkly.exe</b> anywhere you like. It is about 167 MB.</p></li>
             <li><h3 data-i18n="i2.t">Double-click it</h3><p data-i18n="i2.d">It opens straight away. Keep it on the desktop or on a USB stick.</p></li>
             <li><h3 data-i18n="i3.t">If Windows asks, say yes once</h3><p data-i18n="i3.d">Inkly is new, so SmartScreen may stop it the first time. Click <b>More info</b>, then <b>Run anyway</b>.</p></li>
           </ol>
-          <a class="btn btn-blue js-download" href="#install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="cta.download">Download for Windows</span></a>
+          <a class="btn btn-hi js-download" href="#install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="cta.download">Download for Windows</span></a>
           <p class="note js-download-soon" hidden data-i18n="dl.soon">The download link is coming soon.</p>
         </div>
         <figure class="ss-fig">
@@ -280,21 +291,24 @@
   </main>
 
   <footer class="foot" id="foot">
+    <canvas class="ink" id="footInk" aria-hidden="true"></canvas>
     <div class="foot-in">
-      <h2 data-i18n="foot.title">Open your<br>first PDF.</h2>
-      <a class="btn btn-blue js-download" href="#install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="cta.download">Download for Windows</span></a>
+      <p class="foot-word" aria-hidden="true" dir="ltr">Inkly</p>
+      <div class="foot-row">
+        <p data-i18n="foot.tag">A free PDF editor for Windows, in English and Arabic.</p>
+        <nav aria-label="Footer">
+          <a href="#faq" data-i18n="nav.faq">Questions</a>
+          <a href="#donate" class="js-donate-plain" data-i18n="foot.donate">Donate</a>
+          <a href="https://github.com/KillByt3/inkly/releases" data-i18n="foot.rel">All versions</a>
+          <a href="#" class="js-contact" hidden data-i18n="foot.contact">Contact</a>
+        </nav>
+        <p>© <span id="year"></span> Inkly</p>
+      </div>
     </div>
-    <div class="foot-row">
-      <p>© <span id="year"></span> Inkly</p>
-      <nav aria-label="Footer">
-        <a href="#faq" data-i18n="nav.faq">Questions</a>
-        <a href="#donate" class="js-donate-plain" data-i18n="foot.donate">Donate</a>
-        <a href="https://github.com/KillByt3/inkly/releases" data-i18n="foot.rel">All versions</a>
-        <a href="#" class="js-contact" hidden data-i18n="foot.contact">Contact</a>
-      </nav>
-    </div>
+    <div class="foot-cta"><a class="btn btn-paper js-download" href="#install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="cta.download">Download for Windows</span></a></div>
   </footer>
 
+  <script src="ink.js"></script>
   <script src="papers.js"></script>
   <script src="studio.js"></script>
   <script src="demo.js"></script>

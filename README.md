@@ -7,15 +7,16 @@ website/
   index.html    page content (English text lives here)
   style.css     styles
   script.js     language (Arabic text lives here), theme, links, screenshots, the network cable
-  papers.js     draws the documents on the pages (poster, chart, contract, invoice, the 12 formats)
+  ink.js        the moving ink on the first screen and in the footer (WebGL2, no libraries)
+  papers.js     draws the documents on the pages (report, invoice, the 12 formats)
   studio.js     the 3D paper: bending sheets, light and soft shadows (WebGL2, no libraries)
-  scenes.js     what the paper does: first screen, landing in the editor, scroll story, last screen
+  scenes.js     what the paper does: floating in the ink, landing in the editor, scroll story
   demo.js       the live editor
   config.js     ← the ONLY file you edit for links
   favicon.ico
   404.html      "page not found" page (Netlify and GitHub Pages use it automatically)
   robots.txt, site.webmanifest, .nojekyll   small files hosts and browsers look for
-  assets/       app/ screenshots in light and dark (WebP), fonts/, papers.webp (still picture for browsers without 3D), og-image.jpg (link preview), logo.svg, favicon.png
+  assets/       app/ screenshots in light and dark (WebP), fonts/, papers*.webp (still pictures for browsers without 3D), og-image.jpg (link preview), logo.svg, favicon.png
 ```
 
 ## Live site
@@ -91,11 +92,11 @@ then visit http://localhost:8000.
 
 ## Fonts
 
-Mona Sans (English) and Alexandria (Arabic) are served from `assets/fonts/`, so the page makes no requests to other sites. Both are free under the SIL Open Font License.
+Bricolage Grotesque (English) and Alexandria (Arabic) are served from `assets/fonts/`, so the page makes no requests to other sites. Both are free under the SIL Open Font License.
 
 ## Design
 
-The page is a photo studio for paper: a plain light grey wall, black text, and one blue (`#1d2ff2`) for things you can press. All other colour comes from the documents. The colours are variables at the top of `style.css`.
+Ink on paper: a pale wall, near-black text, ink blue (`#2a16d9`) and highlighter yellow (`#d5e926`). Text over ink inverts, so it stays readable. One sheet of paper floats in the ink, flies down the page and becomes the page in the editor. The colours are variables at the top of `style.css`.
 
 - `scenes.js` measures how long the graphics card needs and draws fewer pixels on slow computers.
 - Visitors who turned on "reduce motion" see the same pages without movement. Browsers without WebGL2 see a still picture and a plain list.

@@ -13,11 +13,12 @@
   var AR = {
     "skip": "تخطَّ إلى المحتوى",
     "nav.story": "كيف يعمل", "nav.tools": "الأدوات", "nav.privacy": "الخصوصية", "nav.faq": "الأسئلة", "nav.download": "تحميل",
-    "hero.t1": "عدِّل ملف", "hero.t2": "PDF نفسه.",
-    "hero.lead": "انقر على أي سطر في الصفحة وغيِّره، بالعربية أو الإنجليزية. Inkly محرِّر PDF مجاني لويندوز.",
-    "cta.download": "حمِّل لويندوز", "cta.try": "جرّبه هنا", "dl.soon": "رابط التحميل سيتوفر قريبًا.",
+    "hero.t1": "أعد كتابة", "hero.t2": "أي ملف PDF", "hero.tip": "انقر لتعديل هذا العنوان",
+    "hero.lead": "Inkly محرِّر PDF مجاني لويندوز. انقر على أي سطر وغيِّره، بالعربية أو الإنجليزية. وقِّع مستنداتك، واقرأ الصفحات الممسوحة ضوئيًا، وصدِّر إلى 12 صيغة.",
+    "hero.free": "مجاني، بلا حساب ولا علامة مائية.",
+    "cta.download": "حمِّل لويندوز", "cta.try": "جرّبه في هذه الصفحة", "dl.soon": "رابط التحميل سيتوفر قريبًا.",
 
-    "try.title": "هذا يعمل فعلًا. انقر على أي سطر.",
+    "try.title": "هذا يعمل فعلًا. <mark>انقر على أي سطر.</mark>",
     "try.sub": "غيِّر النص، وانقل الصورة، ووقِّع، أو شغِّل OCR على الإيصال.",
     "d.export": "تصدير", "d.editText": "تعديل النص", "d.popHint": "Enter للتطبيق · Esc للإلغاء", "d.fontOrig": "الخط الأصلي",
     "d.delete": "حذف", "d.cancel": "إلغاء", "d.apply": "تطبيق", "d.selected": "المحدَّد",
@@ -48,12 +49,12 @@
     "g9": "الطباعة", "gd9": "اختر الصفحات وعدد النسخ والألوان، وشاهد المعاينة أولًا.",
     "fm.in": "يفتح", "fm.out": "يصدِّر",
 
-    "pr.title": "انزع القابس.<br>سيبقى يعمل.",
+    "pr.title": "انزع القابس.<br><mark>سيبقى يعمل.</mark>",
     "pr.sub": "كل تعديل وقراءة وتصدير يتم على جهازك. لا رفع للملفات ولا سحابة ولا حساب.",
     "pr.net": "الإنترنت",
     "j0": "تعديل صفحة", "j2": "قراءة صفحة ممسوحة", "j3": "توقيع عقد", "j4": "التصدير إلى Word", "j5": "البحث عن نسخة جديدة",
 
-    "in.title": "ملف واحد. بلا تثبيت.",
+    "in.title": "ملف واحد.<br><mark>بلا تثبيت.</mark>",
     "i1.t": "حمِّله", "i1.d": "احفظ <b>" + L("Inkly.exe") + "</b> في أي مكان. حجمه حوالي 167 ميغابايت.",
     "i2.t": "انقر عليه مرتين", "i2.d": "يفتح مباشرة. اتركه على سطح المكتب أو على فلاشة USB.",
     "i3.t": "إذا سألك ويندوز، وافق مرة واحدة", "i3.d": "Inkly برنامج جديد، لذلك قد توقفه أداة SmartScreen أول مرة. اضغط <b>" + L("More info") + "</b> ثم <b>" + L("Run anyway") + "</b>.",
@@ -70,13 +71,13 @@
 
     "don.title": "مجاني للجميع.<br>ويدعمه القليل.", "don.sub": "لا إعلانات في Inkly ولا شيء يبيعه لك. التبرعات تغطي الوقت اللازم لتطويره.",
     "don.btn": "ادعم Inkly", "don.soon": "رابط التبرع سيتوفر قريبًا. شكرًا لرغبتك في المساعدة.", "don.fine": "دفع آمن عبر Stripe. اختر المبلغ الذي يناسبك.",
-    "foot.title": "افتح أول<br>ملف PDF.", "foot.donate": "تبرّع", "foot.rel": "كل الإصدارات", "foot.contact": "تواصل معنا"
+    "foot.tag": "محرِّر PDF مجاني لويندوز، بالعربية والإنجليزية.", "foot.donate": "تبرّع", "foot.rel": "كل الإصدارات", "foot.contact": "تواصل معنا"
   };
 
   var X = {
-    en: { soon: "Soon", meta: "Version {v}, {n} MB, Windows 10 and 11. No account, no watermark.", lang: "العربية", langAria: "التبديل إلى العربية", theme: "Switch between light and dark",
+    en: { soon: "Soon", meta: "Version {v}, {n} MB, Windows 10 and 11", lang: "العربية", langAria: "التبديل إلى العربية", theme: "Switch between light and dark",
       on: "on", off: "off", ok: "Works", check: "Checks", wait: "Waits for you", title: "Inkly | Free PDF editor for Windows, Arabic & English" },
-    ar: { soon: "قريبًا", meta: "الإصدار {v}، {n} ميغابايت، ويندوز 10 و11. بلا حساب ولا علامة مائية.", lang: "English", langAria: "Switch to English", theme: "التبديل بين الفاتح والداكن",
+    ar: { soon: "قريبًا", meta: "الإصدار {v}، {n} ميغابايت، ويندوز 10 و11", lang: "English", langAria: "Switch to English", theme: "التبديل بين الفاتح والداكن",
       on: "متصل", off: "مفصول", ok: "يعمل", check: "يبحث", wait: "ينتظر عودته", title: "Inkly | محرِّر PDF مجاني لويندوز، بالعربية والإنجليزية" }
   };
 
@@ -96,7 +97,7 @@
     $("themeToggle").setAttribute("aria-label", x.theme);
     document.title = x.title;
     applyLinks(); showShot(shot); plugLabels(); cable && cable.reset();
-    Scenes.refresh();
+    watchMarks(); fitHeadline(); keepClear(); Scenes.refresh();
     document.dispatchEvent(new CustomEvent("ps:lang", { detail: lang }));
   }
 
@@ -133,13 +134,34 @@
     else $("install").scrollIntoView();
   });
 
+  /* ------------------------------- Ink --------------------------------- */
+  var footInk = null, foot = $("foot");
+  function inkColors() { return root.getAttribute("data-theme") === "dark" ? { wall: "#0c0a1c", lit: "#141127" } : { wall: "#eef0f6", lit: "#f8f9fc" }; }
+  function startInk() {
+    if (!window.InkField) return; var c = inkColors();
+    window.HeroInk = new InkField($("heroInk"), { paper: c.wall, ink: "#2a16d9", area: $("top") });
+    /* The last screen begins as a wave of ink that runs into the section above it. */
+    footInk = new InkField($("footInk"), { paper: "#2a16d9", ink: "#d5e926", rim: c.lit, area: foot, left: .58, right: .46, flow: .62, dose: 1.5, cover: .2, lip: function () { return parseFloat(getComputedStyle(foot).getPropertyValue("--lip")) / 100 * innerHeight / foot.offsetHeight; }, onfail: function () { foot.classList.add("dry"); } });
+  }
+  function keepClear() {
+    if (window.HeroInk && HeroInk.keepClear && scrollY < 40) HeroInk.keepClear([document.querySelector(".lead"), 76, document.querySelector(".hero-meta")]);
+    if (footInk && footInk.keepClear) footInk.keepClear([document.querySelector(".foot-row")]);
+  }
+
+  /* ------------------------- Highlighter swipes ------------------------ */
+  var marks = "IntersectionObserver" in window ? new IntersectionObserver(function (en) {
+    en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); marks.unobserve(x.target); } });
+  }, { rootMargin: "0px 0px -22% 0px" }) : null;
+  function watchMarks() { all("mark").forEach(function (m) { if (marks) marks.observe(m); else m.classList.add("in"); }); }
+
   /* ------------------------------ Theme -------------------------------- */
   $("themeToggle").addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark", b = this.getBoundingClientRect();
     function set() {
       root.setAttribute("data-theme", next);
-      document.querySelector('meta[name="theme-color"]').content = next === "dark" ? "#131417" : "#e6e8eb";
+      document.querySelector('meta[name="theme-color"]').content = next === "dark" ? "#0c0a1c" : "#eef0f6";
       try { localStorage.setItem("inkly-theme", next); } catch (e) {}
+      var c = inkColors(); if (HeroInk.colors) HeroInk.colors(c.wall, "#2a16d9"); if (footInk.colors) footInk.colors("#2a16d9", "#d5e926", c.lit);
       showShot(shot); Scenes.refresh();
     }
     if (still || !document.startViewTransition) { set(); return; }
@@ -154,6 +176,36 @@
     try { localStorage.setItem("ps-lang", lang); } catch (e) {}
     applyLang();
   });
+
+  /* ------------------- The headline is editable, like a PDF ------------ */
+  var ht = $("heroText"), he = $("heroEdit");
+  ht.setAttribute("contenteditable", "plaintext-only");
+  if (ht.contentEditable !== "plaintext-only") ht.setAttribute("contenteditable", "true");
+  ht.setAttribute("spellcheck", "false"); ht.setAttribute("role", "textbox"); ht.setAttribute("aria-labelledby", "heroTip");
+  function fitHeadline() {
+    ht.style.fontSize = "";
+    var room = he.parentNode.clientWidth - 24, w = ht.offsetWidth;
+    if (w > room) ht.style.fontSize = Math.max(.16, room / w) + "em";
+  }
+  he.addEventListener("click", function (e) { if (e.target !== ht) ht.focus(); });
+  ht.addEventListener("focus", function () {
+    he.classList.add("used");
+    var r = document.createRange(), s = getSelection(); r.selectNodeContents(ht); s.removeAllRanges(); s.addRange(r);
+  });
+  ht.addEventListener("beforeinput", function (e) {
+    if (e.inputType === "insertParagraph" || e.inputType === "insertLineBreak") { e.preventDefault(); ht.blur(); return; }
+    if (e.data && ht.textContent.length + e.data.length > 34 && getSelection().isCollapsed) e.preventDefault();
+  });
+  ht.addEventListener("input", function () {
+    if (ht.textContent.length > 60) ht.textContent = ht.textContent.slice(0, 60);
+    ht.dir = "auto"; fitHeadline(); Scenes.headline();
+    var f = window.HeroInk, r = ht.getBoundingClientRect(), h = $("top").getBoundingClientRect();
+    if (!f || !f.burst || still) return;
+    var rtl = getComputedStyle(ht).direction === "rtl";
+    f.burst(clamp(((rtl ? r.left : r.right) - h.left) / h.width, .02, .98), (r.top + r.height * .55 - h.top) / h.height, .006);
+  });
+  ht.addEventListener("blur", function () { if (!ht.textContent.trim()) { ht.innerHTML = lang === "ar" ? AR["hero.t2"] : EN["hero.t2"]; fitHeadline(); Scenes.headline(); } getSelection().removeAllRanges(); });
+  ht.addEventListener("keydown", function (e) { if (e.key === "Escape") ht.blur(); });
 
   /* ------------------------------- Nav --------------------------------- */
   var nav = $("nav"), lastY = 0, tick = 0;
@@ -181,7 +233,7 @@
     if (w > room) arIn.style.fontSize = Math.max(28, z * room / w * .98) + "px";
   }
   arIn.addEventListener("input", broken); arIn.addEventListener("keydown", function (e) { if (e.key === "Enter") arIn.blur(); });
-  addEventListener("resize", fitArabic); broken();
+  addEventListener("resize", function () { fitArabic(); fitHeadline(); keepClear(); Scenes.headline(); }); broken();
 
   /* ---------------------------- Screenshots ---------------------------- */
   /* name, then where the camera goes: centre x, centre y, zoom */
@@ -274,7 +326,12 @@
   plug.addEventListener("click", function () { var v = plug.getAttribute("aria-checked") !== "true"; setPlug(v); cable.set(v); });
   $("ssMore").addEventListener("click", function () { $("ss").classList.add("open"); });
 
+  /* Buttons fill with ink from the point where the pointer enters. */
+  all(".btn").forEach(function (b) {
+    b.addEventListener("pointerenter", function (e) { var r = b.getBoundingClientRect(); b.style.setProperty("--bx", e.clientX - r.left + "px"); b.style.setProperty("--by", e.clientY - r.top + "px"); });
+  });
+
   $("year").textContent = new Date().getFullYear();
-  Scenes.start(); applyLang(); navState();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitArabic(); cable.reset(); });
+  startInk(); Scenes.start(); applyLang(); navState();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitArabic(); fitHeadline(); keepClear(); Scenes.headline(); cable.reset(); });
 })();

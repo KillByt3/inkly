@@ -74,7 +74,7 @@ void main() {
   vec3 a = texture(uTex, uv).rgb;
   if (uHl.w > 0.) { /* the highlighter: a wet, slightly uneven swipe */
     float y = (uv.y - uHl.y) / uHl.z, e = smoothstep(.0, .06, y) * smoothstep(1., .94, y), x = uv.x - uHl.x;
-    float edge = uHl.w + .004 * sin(uv.y * 900.); a *= mix(vec3(1.), vec3(1., .9, .2), e * step(0., x) * smoothstep(edge, edge - .003, x) * .95);
+    float edge = uHl.w + .004 * sin(uv.y * 900.); a *= mix(vec3(1.), vec3(.86, .95, .16), e * step(0., x) * smoothstep(edge, edge - .003, x) * .95);
   }
   if (uScan < 1.5) { /* below the light bar the page is still only a scan */
     vec2 k = uv - .5; k = mat2(.99994, .0105, -.0105, .99994) * k * 1.012 + .5 + vec2(.0015 * sin(uv.y * 40.), 0.);

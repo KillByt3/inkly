@@ -5,27 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found | Inkly</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#e6e8eb">
+  <meta name="theme-color" content="#2a16d9">
   <!-- GitHub Pages serves this file for any missing address, so paths start at the site root. -->
   <script>if (location.pathname.indexOf("/inkly/") === 0) document.write('<base href="/inkly/">'); else document.write('<base href="/">');</script>
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="stylesheet" href="style.css">
   <style>
-    .nf { min-height: 100svh; padding: clamp(28px, 5vw, 72px); display: flex; flex-direction: column; justify-content: space-between; align-items: start; gap: 40px; }
-    .nf h1 { padding: 0; margin: 0; }
-    .nf p { font-size: clamp(1.15rem, 1.5vw, 1.45rem); line-height: 1.6; max-width: 22em; margin: 0; }
-    .nf .btn { margin-top: 28px; }
-    @media (min-width: 861px) { .nf { background: url(assets/papers.webp) right center / auto 100% no-repeat; } }
+    body { background: var(--ink); color: #fff; }
+    .nf { min-height: 100svh; padding: clamp(28px, 5vw, 72px); display: flex; flex-direction: column; justify-content: space-between; gap: 40px; align-items: start; }
+    .nf h1 { font-size: min(40vw, 58svh); color: var(--hi); margin: 0; }
+    .nf p { font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 500; line-height: 1.6; }
   </style>
 </head>
 <body>
   <main class="nf">
-    <h1>Lost<br>page.</h1>
+    <h1>404</h1>
     <div>
       <p>This page doesn’t exist, or it has moved.</p>
       <p lang="ar" dir="rtl" style="text-align:left">هذه الصفحة غير موجودة أو تم نقلها.</p>
-      <a class="btn btn-blue" href="./">Back to Inkly</a>
     </div>
+    <a class="btn btn-hi" href="./">Back to Inkly</a>
   </main>
 </body>
 </html>
